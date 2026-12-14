@@ -1,51 +1,8 @@
-"""
-app_frame.py
-============
-MemoForge — Module 3: Application Frame & Upload Hub
-------------------------------------------------------
-Responsibility: Render the main application window, accept document uploads
-via drag-and-drop or file picker, display per-file status, collect generation
-configuration from the user, and hand a fully-constructed GenerationConfig +
-file paths list off to the pipeline layer (Module 5).
+"""Main window of the desktop app: file drop zone and queue, generation settings and the progress bar.
 
-This module has ZERO knowledge of inference. The "Generate" button currently
-prints a console summary — Module 5 will replace that stub with real threading.
-
-Design Language: "Academic Brutalism"
---------------------------------------
-Inspired by the raw physicality of a researcher's desk — exposed structure,
-deliberate imperfection, ink-on-paper contrast, and zero decorative fluff.
-Colour palette: deep graphite background, cream/off-white text, amber accent,
-warm red error state. Typography: monospace headings (Courier New) for the
-"working document" feel; clean sans-serif (Trebuchet MS) for body copy.
-
-Dependencies
-------------
-    pip install customtkinter
-
-Layout (annotated wireframe)
------------------------------
-┌─────────────────────────────────────────────────────────────────┐
-│  ░ MEMOFORGE                               [light/dark toggle]  │  ← TitleBar
-├──────────────────────────┬──────────────────────────────────────┤
-│                          │                                      │
-│   DROP ZONE              │   CONFIGURATION PANEL                │
-│   ┌──────────────────┐   │   ┌──────────────────────────────┐   │
-│   │  ⊕  Drop files   │   │   │  Task Mode   [▼ BOTH       ] │   │
-│   │     here or      │   │   │  Max cards   [────●──────── ] │   │
-│   │     click        │   │   │  Summary     [──●────────── ] │   │
-│   └──────────────────┘   │   │  Temperature [────●──────── ] │   │
-│                          │   │  Max tokens  [entry        ] │   │
-│   FILE QUEUE             │   └──────────────────────────────┘   │
-│   ┌──────────────────┐   │                                      │
-│   │  doc.pdf  ✓      │   │   ┌──────────────────────────────┐   │
-│   │  notes.docx ✓    │   │   │  [  ⚡  GENERATE FLASHCARDS ] │   │
-│   │  data.xlsx ✗     │   │   └──────────────────────────────┘   │
-│   └──────────────────┘   │                                      │
-│                          │   STATUS BAR                         │
-│   [CLEAR ALL]            │   ▓▓▓▓▓▓▓▓░░░░  4/7 chunks          │
-│                          │                                      │
-└──────────────────────────┴──────────────────────────────────────┘
+This window only collects input. MemoForgeController in main.py subclasses MemoForgeApp and runs the pipeline.
+Colours: dark graphite background, cream text, an amber accent and red for errors. Headings use Courier New and
+body text Trebuchet MS.
 """
 
 from __future__ import annotations
@@ -91,7 +48,7 @@ else:
 
 
 # ---------------------------------------------------------------------------
-# Module-level logger — the UI does NOT configure logging itself; the
+# Module-level logger - the UI does NOT configure logging itself; the
 # application entry point at the bottom sets up basicConfig for dev runs.
 # ---------------------------------------------------------------------------
 logger = logging.getLogger(__name__)
@@ -111,8 +68,8 @@ _DEFAULT_UI_SETTINGS: dict[str, object] = {
 }
 
 # ---------------------------------------------------------------------------
-# Interface stubs for the backend modules.
-# Module 5 will replace these imports with the real ones.
+# Fall back to stub types if vlm_pipeline can't be imported,
+# so the window can still be opened on its own.
 # ---------------------------------------------------------------------------
 try:
     from vlm_pipeline import GenerationConfig, TaskType
@@ -125,7 +82,7 @@ except ImportError:
     class TaskType(Enum):
         FLASHCARDS = auto()  # vlm_pipeline.TaskType.FLASHCARDS
         SUMMARY = auto()  # vlm_pipeline.TaskType.SUMMARY
-        COMBINED = auto()  # vlm_pipeline.TaskType.COMBINED (was BOTH — corrected)
+        COMBINED = auto()  # vlm_pipeline.TaskType.COMBINED (was BOTH - corrected)
 
     @dataclass
     class GenerationConfig:
@@ -143,9 +100,7 @@ except ImportError:
         retry_on_parse_failure: bool = True
         anki_export: bool = False  # True only for Anki Deck Only
 
-    logger.warning(
-        "vlm_pipeline not found — running with stub types. Install Module 2 dependencies before production use."
-    )
+    logger.warning("vlm_pipeline not found, using stub types. Install the pipeline dependencies to generate cards.")
 
 
 # ============================================================
@@ -159,7 +114,7 @@ class _Theme:
     names, never raw hex strings, so a palette swap is a one-file change.
 
     Every colour is a (dark_mode, light_mode) tuple.  CustomTkinter natively
-    resolves these when appearance mode changes — no manual propagation needed.
+    resolves these when appearance mode changes - no manual propagation needed.
     """
 
     # --- Colour palette: (dark, light) ---
@@ -221,7 +176,7 @@ EXTENSION_ICONS = {
 
 
 # ============================================================
-# FileEntry — represents one queued document
+# FileEntry - represents one queued document
 # ============================================================
 
 
@@ -235,7 +190,7 @@ class FileEntry:
     """
     Lightweight data record for one file in the upload queue.
 
-    Not a widget — the UI layer creates FileRowWidget instances that
+    Not a widget - the UI layer creates FileRowWidget instances that
     hold references to these objects.
     """
 
@@ -261,7 +216,7 @@ class FileEntry:
 
 
 # ============================================================
-# FileRowWidget — one row in the file queue scrollable list
+# FileRowWidget - one row in the file queue scrollable list
 # ============================================================
 
 
@@ -355,7 +310,7 @@ class FileRowWidget(ctk.CTkFrame):
 
 
 # ============================================================
-# DropZone — the central file-drop target
+# DropZone - the central file-drop target
 # ============================================================
 
 
@@ -397,7 +352,7 @@ class DropZoneWidget(ctk.CTkFrame):
         content = ctk.CTkFrame(self, fg_color="transparent")
         content.grid(row=0, column=0)
 
-        # Large upload glyph — hand-crafted from ASCII to avoid image deps
+        # Large upload glyph - hand-crafted from ASCII to avoid image deps
         self._icon_label = ctk.CTkLabel(
             content,
             text="⊕",
@@ -605,7 +560,7 @@ class DropZoneWidget(ctk.CTkFrame):
 
 
 # ============================================================
-# FileQueuePanel — scrollable list of queued documents
+# FileQueuePanel - scrollable list of queued documents
 # ============================================================
 
 
@@ -781,7 +736,7 @@ class FileQueuePanel(ctk.CTkFrame):
 
 
 # ============================================================
-# ConfigPanel — right-side generation settings
+# ConfigPanel - right-side generation settings
 # ============================================================
 
 
@@ -790,7 +745,7 @@ class ConfigPanel(ctk.CTkFrame):
     All user-configurable generation parameters in one panel.
 
     Exposes a single get_config() method that constructs and returns
-    a fully-populated GenerationConfig ready to hand to Module 5.
+    a fully-populated GenerationConfig for the pipeline.
     """
 
     # Slider ranges
@@ -1100,7 +1055,7 @@ class ConfigPanel(ctk.CTkFrame):
         """
         # Maps dropdown label → (TaskType, anki_export flag).
         # "Anki Deck Only" reuses FLASHCARDS but sets anki_export=True so
-        # Module 5 knows to write an .apkg instead of an in-app preview.
+        # the controller writes an .apkg instead of showing a preview.
         task_map = {
             "Flashcards + Summary": (TaskType.COMBINED, False),
             "Flashcards Only": (TaskType.FLASHCARDS, False),
@@ -1256,7 +1211,7 @@ class ConfigPanel(ctk.CTkFrame):
 
 
 # ============================================================
-# StatusBar — progress + status message at the bottom of the sidebar
+# StatusBar - progress + status message at the bottom of the sidebar
 # ============================================================
 
 
@@ -1264,7 +1219,7 @@ class StatusBar(ctk.CTkFrame):
     """
     Displays a progress bar, a chunk counter, and a one-line status message.
 
-    Module 5 will call update_progress() and set_status() as the pipeline runs.
+    MemoForgeController (main.py) calls update_progress() and set_status() as the pipeline runs.
     In this module the bar is idle by default.
     """
 
@@ -1319,7 +1274,7 @@ class StatusBar(ctk.CTkFrame):
         self._bar.grid(row=1, column=0, sticky="ew", padx=_Theme.PAD_INNER, pady=(0, _Theme.PAD_INNER))
 
     # ------------------------------------------------------------------
-    # Public API (called by Module 5)
+    # Public API (called by main.py)
     # ------------------------------------------------------------------
 
     def set_status(self, message: str, color: str | None = None) -> None:
@@ -1349,7 +1304,7 @@ class StatusBar(ctk.CTkFrame):
         """
         Switch the bar between determinate and indeterminate (spinning) mode.
 
-        Used by Module 5 during the model-loading phase before chunk counts
+        Used by main.py during the model-loading phase before chunk counts
         are known.
         """
         self._bar.configure(mode="indeterminate" if running else "determinate")
@@ -1361,7 +1316,7 @@ class StatusBar(ctk.CTkFrame):
 
 
 # ============================================================
-# TitleBar — custom window chrome
+# TitleBar - custom window chrome
 # ============================================================
 
 
@@ -1370,7 +1325,7 @@ class TitleBar(ctk.CTkFrame):
     A thin top bar with the app name, document counter badge, and a
     light/dark mode toggle.
 
-    No OS window-drag functionality is attempted here — that requires
+    No OS window-drag functionality is attempted here - that requires
     platform-specific code and is out of scope for this module.
     """
 
@@ -1415,7 +1370,7 @@ class TitleBar(ctk.CTkFrame):
         )
         sub_label.grid(row=0, column=1, padx=(0, 0), pady=0, sticky="w")
 
-        # Theme toggle — label shows the mode you will switch TO, not the current mode.
+        # Theme toggle - label shows the mode you will switch TO, not the current mode.
         # Initial state is Dark (set in MemoForgeApp.__init__), so we offer "LIGHT".
         self._theme_btn = ctk.CTkButton(
             self,
@@ -1477,7 +1432,7 @@ class TitleBar(ctk.CTkFrame):
 
 
 # ============================================================
-# MemoForgeApp — the root application class
+# MemoForgeApp - the root application class
 # ============================================================
 
 
@@ -1492,19 +1447,17 @@ class MemoForgeApp(_BaseApp):
     Row 0 : TitleBar (full width, fixed height)
     Row 1 : Left panel (DropZone + FileQueue) + Right panel (Config + Generate + Status)
 
-    Module 5 public surface
-    -----------------------
-    The following attributes / methods form the documented contract that
-    MemoForgeController (main.py) relies on:
+    Used by MemoForgeController (main.py)
+    -------------------------------------
 
-        self._on_generate()              — stub; overridden by controller
-        self.status_bar                  — StatusBar instance
-          .set_status(text, color)       — update status label
-          .update_progress(done, total)  — drive progress bar
-          .set_indeterminate(bool)       — toggle spinner mode
-        self.get_generation_inputs()     — returns (List[Path], GenerationConfig)
-        self.set_generating_state(bool)  — lock / unlock UI during pipeline run
-        self._shake_button()             — border-flash error animation
+        self._on_generate()              - stub; overridden by controller
+        self.status_bar                  - StatusBar instance
+          .set_status(text, color)       - update status label
+          .update_progress(done, total)  - drive progress bar
+          .set_indeterminate(bool)       - toggle spinner mode
+        self.get_generation_inputs()     - returns (List[Path], GenerationConfig)
+        self.set_generating_state(bool)  - lock / unlock UI during pipeline run
+        self._shake_button()             - border-flash error animation
     """
 
     APP_TITLE = "MemoForge"
@@ -1696,12 +1649,8 @@ class MemoForgeApp(_BaseApp):
 
     def _on_generate(self) -> None:
         """
-        ── MODULE 5 INTEGRATION SEAM ──
-
-        This stub is intentionally empty.  MemoForgeController (main.py) subclasses
-        MemoForgeApp and overrides this single method with the real threaded pipeline.
-        Leaving the body as ``pass`` means the button does nothing in isolation,
-        which is the correct behaviour for a UI-only module test.
+        Overridden by MemoForgeController in main.py, which runs the pipeline in a worker thread.
+        Empty here, so the window can be opened and tested on its own.
         """
         # Overridden by MemoForgeController in main.py
 
@@ -1813,19 +1762,19 @@ class MemoForgeApp(_BaseApp):
             os._exit(0)
 
     # ------------------------------------------------------------------
-    # Module 5 public surface (documented here so Module 5 dev knows the API)
+    # Methods used by main.py
     # ------------------------------------------------------------------
 
     def set_generating_state(self, is_generating: bool) -> None:
         """
         Lock / unlock the UI while inference is running.
 
-        Called by Module 5:
+        Called by main.py:
             app.set_generating_state(True)   # before pipeline.run()
             app.set_generating_state(False)  # in finally / on_done block
 
-        IMPORTANT: This method must NOT touch the indeterminate progress bar.
-        Module 5 drives set_indeterminate() independently (during model-load
+        This method must not touch the indeterminate progress bar.
+        main.py drives set_indeterminate() independently (during model-load
         phase) via self.after(0, ...) calls from the worker thread.
         """
         if is_generating:
@@ -1839,7 +1788,7 @@ class MemoForgeApp(_BaseApp):
             self.config_panel.set_enabled(False)
         else:
             # Restore the generate button label to match the currently selected
-            # task mode — do NOT hardcode "GENERATE FLASHCARDS" because the
+            # task mode - do NOT hardcode "GENERATE FLASHCARDS" because the
             # user may have chosen "Summary Only" or "Anki Deck Only".
             self._update_generate_btn_label()
             self._generate_btn.configure(
@@ -1850,7 +1799,7 @@ class MemoForgeApp(_BaseApp):
 
     def get_generation_inputs(self) -> tuple:
         """
-        Convenience accessor for Module 5 / MemoForgeController.
+        Convenience accessor for MemoForgeController.
 
         Returns
         -------
@@ -1879,15 +1828,15 @@ def run_app() -> None:
     """
     logging.basicConfig(
         level=logging.DEBUG,
-        format="%(asctime)s [%(levelname)s] %(name)s — %(message)s",
+        format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
         stream=sys.stdout,
     )
 
     try:
         if _HAS_DND:
-            logger.info("tkinterdnd2 detected — drag-and-drop enabled.")
+            logger.info("tkinterdnd2 detected - drag-and-drop enabled.")
         else:
-            logger.info("tkinterdnd2 not installed — drag-and-drop disabled; using click-to-browse.")
+            logger.info("tkinterdnd2 not installed - drag-and-drop disabled; using click-to-browse.")
 
         app = MemoForgeApp()
         app.mainloop()
@@ -1900,16 +1849,7 @@ def run_app() -> None:
 
 
 if __name__ == "__main__":
-    print(
-        "\n"
-        "============================================================\n"
-        " ⚠️ WARNING: RUNNING VIA UI MODULE DIRECTLY\n"
-        "============================================================\n"
-        " You have executed 'app_frame.py' directly. We are automatically\n"
-        " forwarding this launch to 'main.py' to ensure the backend\n"
-        " pipeline is properly attached!\n"
-        "============================================================\n"
-    )
+    print("app_frame.py is only the window; starting the full app through main.py instead.")
     import main
 
     main.run_app()

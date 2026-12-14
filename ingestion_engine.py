@@ -1,26 +1,8 @@
-"""
-ingestion_engine.py
-===================
-MemoForge — Module 1: Document Ingestion Engine
-------------------------------------------------
-Responsibility: Accept raw academic documents (.pdf, .txt, .docx, .xlsx, .pptx),
-extract clean text with heuristic noise removal, and emit sliding-window
-chunks ready for downstream LLM/VLM inference.
+"""Reads PDF, TXT, DOCX, XLSX and PPTX files and splits the text into overlapping chunks for the model.
 
-This module has ZERO knowledge of the UI or the LLM layer.
-It only produces structured Python data (dicts / dataclasses).
-
-Design principles
------------------
-* Memory-frugal: files are read page-by-page / row-by-row; nothing is
-  held in RAM beyond what the current parsing step needs.
-* Deterministic output: same file → same chunks, always.
-* Fail loudly but gracefully: every known failure mode raises a typed
-  exception with a human-readable message so the UI layer can surface it.
-
-Dependencies (install via pip)
-------------------------------
-    pip install pymupdf python-docx python-pptx pandas openpyxl
+Files are read page by page (or row by row) to keep memory use low, the same file always gives the same
+chunks, and each known failure raises a typed exception with a message the UI can show. There's no UI or
+model code in here.
 """
 
 from __future__ import annotations
@@ -513,7 +495,7 @@ class DocumentIngestor:
                 # This specific page has no text → flag for vision encoder
                 vision_page_count += 1
                 yield {
-                    "text": f"[Page {page_num + 1}: image-only — route to vision encoder]",
+                    "text": f"[Page {page_num + 1}: image-only, route to vision encoder]",
                     "requires_vision": True,
                     "metadata": {
                         "page": page_num + 1,
@@ -944,7 +926,7 @@ if __name__ == "__main__":
 
     logging.basicConfig(
         level=logging.DEBUG,
-        format="%(asctime)s [%(levelname)s] %(name)s — %(message)s",
+        format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
     )
 
     if len(sys.argv) < 2:

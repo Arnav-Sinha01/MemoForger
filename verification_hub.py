@@ -1,65 +1,13 @@
-"""
-verification_hub.py
-===================
-MemoForge — Module 4: Verification & Export Hub
--------------------------------------------------
-Responsibility: Present the structured output from Module 2 (VLMPipeline) in an
-interactive review window. The user can browse, filter, inline-edit, and delete
-flashcards before exporting them in multiple formats.
+"""Review window shown after generation: browse, filter, edit and delete cards, then export them.
 
-This module has ZERO knowledge of the pipeline or ingestion layers.
-It accepts a List[GenerationResult] and returns nothing — all side-effects
-(file saves, clipboard writes) are confined to this module's export helpers.
+It takes a list of GenerationResult and saves through exporters.py (DOCX, PDF, PPTX, Anki, CSV, JSON).
+The _Theme colours are copied from app_frame.py so this window can run on its own; change both if the
+palette changes.
 
-Design Language: "Academic Brutalism" (identical to Module 3)
---------------------------------------------------------------
-All _Theme constants are redeclared here verbatim so Module 4 can be
-developed / tested independently.  If the palette ever changes, update
-_Theme in app_frame.py AND here (a single grep + replace operation).
-
-Layout (annotated wireframe)
------------------------------
-┌──────────────────────────────────────────────────────────────────┐
-│  ░ MEMOFORGE — VERIFICATION & EXPORT HUB            [✕ CLOSE]   │  ← TitleBar
-├─────────────────────────────────────────────────────────────────-┤
-│  STATS BANNER:  13 cards  ·  2 sources  ·  1 chunk failed        │
-├────────────────────┬────────────────────────────────────────────-┤
-│                    │                                              │
-│  FILTER PANEL      │  FLASHCARD GRID (scrollable, 2-col)         │
-│  ─────────────     │  ┌─────────────────┐  ┌──────────────────┐  │
-│  SOURCES           │  │ [EASY]          │  │ [HARD]           │  │
-│  ☑ doc.pdf  (8)    │  │ Q: ...          │  │ Q: ...           │  │
-│  ☑ notes.txt (5)   │  │ A: ...          │  │ A: ...           │  │
-│                    │  │ ○bio ○cell      │  │ ○physics ○force  │  │
-│  DIFFICULTY        │  │ [EDIT]    [✕]   │  │ [EDIT]    [✕]    │  │
-│  ☑ easy   (3)      │  └─────────────────┘  └──────────────────┘  │
-│  ☑ medium (7)      │                                              │
-│  ☑ hard   (3)      │  (failed results shown as collapsed banners) │
-│                    │                                              │
-│  TAGS              │                                              │
-│  ☑ biology         │                                              │
-│  ☑ cell-theory     │                                              │
-│                    │                                              │
-├────────────────────┴────────────────────────────────────────────-┤
-│  [FORMAT ▼] [⬇ CONFIRM & SAVE]          13 cards · 0 deleted    │  ← ExportBar
-└──────────────────────────────────────────────────────────────────┘
-
-Export Formats (via _ExportEngine)
-------------------------------------
-  DOCX (.docx), PDF (.pdf), and PowerPoint (.pptx)
-  Anki Deck (.apkg), CSV (.csv), and JSON (.json)
-
-Integration Point (called by Module 5)
----------------------------------------
-    from verification_hub import VerificationHub
-
+Usage:
     hub = VerificationHub(parent=app, results=generation_results)
     hub.grab_set()   # modal
     hub.wait_window()
-
-Dependencies
-------------
-    pip install customtkinter genanki
 """
 
 from __future__ import annotations
@@ -79,7 +27,7 @@ from exporters import sanitize_llm_text as _sanitize_llm_text
 from exporters import sanitize_tag_text as _sanitize_tag_text
 
 # ---------------------------------------------------------------------------
-# genanki — graceful degradation if the library is not installed.
+# genanki - graceful degradation if the library is not installed.
 # The rest of the module (CSV / JSON export, UI) works without it.
 # Only Anki export raises ImportError at runtime if genanki is missing.
 # ---------------------------------------------------------------------------
@@ -95,13 +43,13 @@ logger = logging.getLogger(__name__)
 
 
 # ============================================================
-# Graceful import of Module 2 data structures
+# Pipeline data types (stubs if vlm_pipeline is missing)
 # ============================================================
 
 try:
     from vlm_pipeline import Flashcard, GenerationResult  # type: ignore
 except ImportError:
-    # Stub types so Module 4 can be run / tested standalone.
+    # Stub types so this window can be run on its own.
     from dataclasses import dataclass as _dc
     from dataclasses import field as _f
 
@@ -136,7 +84,7 @@ except ImportError:
         def succeeded(self) -> bool:
             return self.error is None
 
-    logger.warning("vlm_pipeline not found — running Module 4 with stub types.")
+    logger.warning("vlm_pipeline not found, using stub types.")
 
 
 # ============================================================
@@ -202,7 +150,7 @@ class _Theme:
 # ============================================================
 # Each entry is a dict describing one export format.  Adding a new
 # format only requires adding an entry here and a matching method in
-# _ExportEngine — the UI (dropdown, dialog) auto-derives from this list.
+# _ExportEngine - the UI (dropdown, dialog) auto-derives from this list.
 
 _EXPORT_FORMATS: list[dict] = [
     {
@@ -1008,7 +956,7 @@ class _ExportBar(ctk.CTkFrame):
 
     Contains:
       • A CTkOptionMenu for selecting the export format
-        (DOCX / PDF / PPTX / Anki / CSV / JSON — sourced from _FORMAT_LABELS)
+        (DOCX / PDF / PPTX / Anki / CSV / JSON - sourced from _FORMAT_LABELS)
       • A "Confirm & Save" button that fires on_confirm()
       • A live card-count label
     """
@@ -1054,7 +1002,7 @@ class _ExportBar(ctk.CTkFrame):
             corner_radius=_Theme.CORNER_RADIUS,
             height=_Theme.BTN_HEIGHT,
             width=190,
-            # No command — we read the var at confirm time, not on change.
+            # No command - we read the var at confirm time, not on change.
         )
         self._format_menu.grid(row=2, column=0, padx=(_Theme.PAD_OUTER, 8), pady=(2, 12), sticky="w")
 
@@ -1111,7 +1059,7 @@ class _ExportBar(ctk.CTkFrame):
 
 class VerificationHub(ctk.CTkToplevel):
     """
-    Module 4 entry point.
+    The review and export window.
 
     Instantiate after the pipeline completes and call grab_set() to make
     it modal:
@@ -1336,7 +1284,7 @@ class VerificationHub(ctk.CTkToplevel):
 
     def _confirm(self) -> None:
         """
-        Unified export entry point — triggered by the "Confirm & Save" button.
+        Unified export entry point - triggered by the "Confirm & Save" button.
 
         Flow
         ----
@@ -1345,7 +1293,7 @@ class VerificationHub(ctk.CTkToplevel):
            (reads _ExportBar.selected_format → looks up _FORMAT_BY_LABEL).
         3. Open a native asksaveasfilename dialog.
            • defaultextension and filetypes are dynamically derived from
-             the selected format dict — a single source of truth.
+             the selected format dict - a single source of truth.
         4. Dispatch to the appropriate _ExportEngine static method via a
            label → function lookup dict (extensible without if/elif chains).
         5. On success: show a non-blocking toast, then close the window
@@ -1392,7 +1340,7 @@ class VerificationHub(ctk.CTkToplevel):
             initialfile=f"memoforge_export{fmt['ext']}",
         )
 
-        # User cancelled the dialog — leave the window open, do nothing.
+        # User cancelled the dialog - leave the window open, do nothing.
         if not path:
             return
 
@@ -1417,7 +1365,7 @@ class VerificationHub(ctk.CTkToplevel):
             )
             return
 
-        # ── 5/6. Execute — handle success and failure ─────────────────────────
+        # ── 5/6. Execute - handle success and failure ─────────────────────────
         try:
             if fmt_label in {"Anki Deck (.apkg)", "CSV (.csv)"} and not cards:
                 messagebox.showwarning(
@@ -1436,7 +1384,7 @@ class VerificationHub(ctk.CTkToplevel):
             self.after(1200, self._close)
 
         except ImportError as exc:
-            # genanki not installed — give an actionable pip install message.
+            # genanki not installed - give an actionable pip install message.
             logger.error("Export ImportError: %s", exc)
             self._flash_error_btn()
             messagebox.showerror("Missing Dependency", str(exc), parent=self)
@@ -1467,7 +1415,7 @@ class VerificationHub(ctk.CTkToplevel):
         Restores the original label after 2.5 seconds.
 
         This gives immediate, in-window visual feedback without closing
-        the hub — the user can retry or change the save path.
+        the hub - the user can retry or change the save path.
         """
         self._export_bar.set_btn_text("ERROR SAVING")
         self.after(2500, self._export_bar.reset_btn)
@@ -1531,7 +1479,7 @@ def open_verification_hub(
     modal: bool = True,
 ) -> VerificationHub:
     """
-    Convenience wrapper for Module 5 integration.
+    Convenience wrapper used by main.py.
 
     Usage:
         from verification_hub import open_verification_hub
@@ -1642,7 +1590,7 @@ def _make_demo_results() -> list["GenerationResult"]:
             error=None,
             latency_seconds=5.87,
         ),
-        # Intentionally failed chunk — exercises the failure banner
+        # Intentionally failed chunk - exercises the failure banner
         GenerationResult(
             chunk_index=2,
             source_file="/home/user/Documents/scanned_handout.pdf",
@@ -1668,7 +1616,7 @@ if __name__ == "__main__":
     ctk.set_default_color_theme("dark-blue")
 
     root = ctk.CTk()
-    root.title("MemoForge - Dev Shell (Module 4 test)")
+    root.title("MemoForge - review window demo")
     root.geometry("900x500")
     root.configure(fg_color=_Theme.BG_ROOT)
 
@@ -1676,7 +1624,7 @@ if __name__ == "__main__":
 
     ctk.CTkLabel(
         root,
-        text="Module 4 standalone demo.\nClick the button to open the Verification & Export Hub.",
+        text="Review window demo.\nClick the button to open the Verification & Export Hub.",
         font=("Trebuchet MS", 13),
         text_color="#9a9585",
     ).pack(expand=True)

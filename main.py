@@ -1,9 +1,4 @@
-"""
-main.py
-=======
-MemoForge — Module 5: Application Orchestrator
------------------------------------------------
-"""
+"""Desktop app entry point. Connects the window (app_frame) to ingestion, the model pipeline and the review window."""
 
 from __future__ import annotations
 
