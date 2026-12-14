@@ -1,0 +1,4437 @@
+{
+ "split": "test",
+ "articles": [
+  "Jacksonville, Florida",
+  "Pharmacy",
+  "Intergovernmental Panel on Climate Change",
+  "Packet switching",
+  "Sky (United Kingdom)",
+  "Construction"
+ ],
+ "passages": 139,
+ "embed_model": "nomic-embed-text",
+ "index_seconds": 2.38,
+ "retrieval": {
+  "bm25": {
+   "recall@1": 0.8526645768025078,
+   "recall@3": 0.9623824451410659,
+   "recall@5": 0.9764890282131662,
+   "recall@10": 0.9858934169278997,
+   "mrr@10": 0.9082960143304969,
+   "ms_p50": 0.2177999704144895
+  },
+  "dense": {
+   "recall@1": 0.5344827586206896,
+   "recall@3": 0.7084639498432602,
+   "recall@5": 0.7570532915360502,
+   "recall@10": 0.8260188087774295,
+   "mrr@10": 0.6338166144200623,
+   "ms_p50": 51.58834997564554
+  },
+  "hybrid": {
+   "recall@1": 0.7084639498432602,
+   "recall@3": 0.8824451410658307,
+   "recall@5": 0.9263322884012539,
+   "recall@10": 0.9780564263322884,
+   "mrr@10": 0.8044795243071103,
+   "ms_p50": 51.12669995287433
+  }
+ },
+ "generation": {
+  "answerable": 100,
+  "unanswerable": 50,
+  "f1": 0.6674310979607941,
+  "exact_match": 0.48,
+  "contains_gold": 0.72,
+  "f1_when_answer_retrieved": 0.7100330829370151,
+  "answer_rate": 0.92,
+  "citation_support": 0.9456521739130435,
+  "abstain_unanswerable": 0.56,
+  "off_notes": 50,
+  "abstain_off_notes": 0.98,
+  "errors": 0,
+  "generation_ms_p50": 1420.3748999862,
+  "generation_ms_p95": 2345.5628999508917,
+  "rows": [
+   {
+    "id": "5726da89dd62a815002e92b6",
+    "kind": "answerable",
+    "question": "What types of responsibilities might a pharmacy technician have?",
+    "found": true,
+    "answer": "Pharmacy technicians manage the pharmacy department and specialized areas in pharmacy practice.",
+    "cited": [
+     25
+    ],
+    "retrieved": [
+     25,
+     46,
+     32,
+     31
+    ],
+    "generation_ms": 2310.0246000103652,
+    "notes": [],
+    "gold": [
+     "manage the pharmacy department",
+     "manage the pharmacy department and specialised areas",
+     "manage the pharmacy department and specialised areas in pharmacy practice"
+    ],
+    "f1": 0.7999999999999999,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57096505ed30961900e84082",
+    "kind": "answerable",
+    "question": "What is the name of Sky Q's broadband router?",
+    "found": true,
+    "answer": "Sky Q Hub",
+    "cited": [
+     105,
+     106
+    ],
+    "retrieved": [
+     106,
+     105,
+     93,
+     95
+    ],
+    "generation_ms": 1491.2300000432879,
+    "notes": [],
+    "gold": [
+     "Sky Q Hub"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57282358ff5b5019007d9de0",
+    "kind": "answerable",
+    "question": "What else contributes to Jacksonville's summer storms other than land heating beside the water?",
+    "found": true,
+    "answer": "extremely high humidity",
+    "cited": [
+     18,
+     17
+    ],
+    "retrieved": [
+     18,
+     17,
+     19,
+     20
+    ],
+    "generation_ms": 1530.8387998957187,
+    "notes": [],
+    "gold": [
+     "extremely high humidity",
+     "high humidity"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5727cd7dff5b5019007d9591",
+    "kind": "answerable",
+    "question": "What are those from Jacksonville sometimes called?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     3,
+     5,
+     1,
+     4
+    ],
+    "generation_ms": 1263.6530000017956,
+    "notes": [],
+    "gold": [
+     "\"Jacksonvillians\"",
+     "\"Jacksonvillians\" or \"Jaxsons\""
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": false,
+    "citation_supported": false
+   },
+   {
+    "id": "5725d34089a1e219009abf52",
+    "kind": "answerable",
+    "question": "What did this concept contradict ",
+    "found": true,
+    "answer": "pre-allocation of network bandwidth",
+    "cited": [
+     73
+    ],
+    "retrieved": [
+     73,
+     104,
+     70,
+     69
+    ],
+    "generation_ms": 1446.7083000345156,
+    "notes": [],
+    "gold": [
+     "This concept contrasted and contradicted the theretofore established principles of pre-allocation of network bandwidth",
+     "principles of pre-allocation of network bandwidth",
+     "theretofore established principles of pre-allocation of network bandwidth"
+    ],
+    "f1": 0.8,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57264586f1498d1400e8dac9",
+    "kind": "answerable",
+    "question": "Was the Use of the DATANET 1 name correct ",
+    "found": true,
+    "answer": "Although this use of the name was incorrect all these services were",
+    "cited": [
+     93
+    ],
+    "retrieved": [
+     93,
+     98,
+     114,
+     3
+    ],
+    "generation_ms": 1804.348299978301,
+    "notes": [],
+    "gold": [
+     "Dutch PTT Telecom",
+     "the name was incorrect",
+     "use of the name was incorrect all these services were managed by the same people within one department of KPN contributed to the confusion"
+    ],
+    "f1": 0.5625,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726f2375951b619008f8311",
+    "kind": "answerable",
+    "question": "Whose needs will the growth in pharmacy informatics meet?",
+    "found": true,
+    "answer": "major national and international patient information projects and health system interoperability goals",
+    "cited": [
+     40
+    ],
+    "retrieved": [
+     40,
+     46,
+     25,
+     31
+    ],
+    "generation_ms": 1801.1967999627814,
+    "notes": [],
+    "gold": [
+     "major national and international patient information projects",
+     "major national and international patient information projects and health system interoperability goals"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572643de5951261400b5195c",
+    "kind": "answerable",
+    "question": "WHat did foreign clones of DATAPAC allow for ",
+    "found": true,
+    "answer": "allowed for remote terminal access to academic institutions",
+    "cited": [
+     92,
+     91
+    ],
+    "retrieved": [
+     92,
+     103,
+     91,
+     101
+    ],
+    "generation_ms": 1956.3774999696761,
+    "notes": [],
+    "gold": [
+     "A user or host could call a host on a foreign network by including the DNIC of the remote network as part of the destination address",
+     "interconnection of national X.25 networks",
+     "the interconnection of national X.25 networks"
+    ],
+    "f1": 0.07142857142857144,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726f0e35951b619008f82fb",
+    "kind": "answerable",
+    "question": "What is there a push for in the U.S. to reduce consumer drug costs?",
+    "found": true,
+    "answer": "There has been a push to legalize importation of medications from Canada and other countries",
+    "cited": [
+     39
+    ],
+    "retrieved": [
+     39,
+     44,
+     34,
+     40
+    ],
+    "generation_ms": 2023.1367000378668,
+    "notes": [],
+    "gold": [
+     "legalize importation of medications",
+     "legalize importation of medications from Canada and other countries",
+     "to legalize importation of medications from Canada and other countries"
+    ],
+    "f1": 0.8333333333333333,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572629c6271a42140099d6a5",
+    "kind": "answerable",
+    "question": "What did Davies want to build ",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     128,
+     123,
+     134,
+     127
+    ],
+    "generation_ms": 1170.4815999837592,
+    "notes": [],
+    "gold": [
+     "a nationwide network",
+     "nationwide network",
+     "proposed to build a nationwide network in the UK"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": false,
+    "citation_supported": false
+   },
+   {
+    "id": "5727526cdd62a815002e9b10",
+    "kind": "answerable",
+    "question": "What is a PPP also known as?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     3,
+     110,
+     93,
+     47
+    ],
+    "generation_ms": 1138.5172000154853,
+    "notes": [],
+    "gold": [
+     "private finance initiatives (PFIs)"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": false,
+    "citation_supported": false
+   },
+   {
+    "id": "5726f0e35951b619008f82fa",
+    "kind": "answerable",
+    "question": "Has there ever been anyone charged with importing drugs from Canada for personal medicinal use?",
+    "found": true,
+    "answer": "no",
+    "cited": [
+     40
+    ],
+    "retrieved": [
+     40,
+     38,
+     42,
+     28
+    ],
+    "generation_ms": 1293.9737000269815,
+    "notes": [],
+    "gold": [
+     "There is no known case",
+     "no",
+     "no known case"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572941273f37b319004781b1",
+    "kind": "answerable",
+    "question": "What was the verdict on other alleged errors?",
+    "found": true,
+    "answer": "The IPCC investigated the other alleged mistakes, which were 'generally unfounded and also marginal to the assessment'.",
+    "cited": [
+     59
+    ],
+    "retrieved": [
+     59,
+     62,
+     63,
+     130
+    ],
+    "generation_ms": 2345.5628999508917,
+    "notes": [],
+    "gold": [
+     "\"generally unfounded and also marginal to the assessment\"",
+     "generally unfounded and also marginal to the assessment"
+    ],
+    "f1": 0.6666666666666666,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572943ab1d0469140077921b",
+    "kind": "answerable",
+    "question": "When did Barton and Whitfield demand climate research records?",
+    "found": true,
+    "answer": "23 June 2005",
+    "cited": [
+     51,
+     63
+    ],
+    "retrieved": [
+     51,
+     64,
+     63,
+     48
+    ],
+    "generation_ms": 1709.4237999990582,
+    "notes": [],
+    "gold": [
+     "23 June 2005"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5728223cff5b5019007d9dc7",
+    "kind": "answerable",
+    "question": "Aside from being located on the coast, what contributes to Jacksonville's lack of cold weather?",
+    "found": true,
+    "answer": "Its low latitude and coastal location",
+    "cited": [
+     17,
+     1
+    ],
+    "retrieved": [
+     17,
+     1,
+     18,
+     19
+    ],
+    "generation_ms": 1600.9606999577954,
+    "notes": [],
+    "gold": [
+     "low latitude"
+    ],
+    "f1": 0.5,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726249538643c19005ad082",
+    "kind": "answerable",
+    "question": "How are Air force messages delivered ",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     110,
+     104,
+     109,
+     111
+    ],
+    "generation_ms": 1249.4957000017166,
+    "notes": [],
+    "gold": [
+     "decentralized network with multiple paths between any two points",
+     "delivery of these messages by store and forward switching",
+     "store and forward switching"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": false,
+    "citation_supported": false
+   },
+   {
+    "id": "572949306aef051400154c6a",
+    "kind": "answerable",
+    "question": "How much do researchers now think sea levels will rise from 1990 to 2100?",
+    "found": true,
+    "answer": "0.5–1.4 m",
+    "cited": [
+     67,
+     66
+    ],
+    "retrieved": [
+     67,
+     66,
+     55,
+     62
+    ],
+    "generation_ms": 1673.9905999274924,
+    "notes": [],
+    "gold": [
+     "0.5–1.4 m [50–140 cm]",
+     "50–140 cm",
+     "9–88 cm"
+    ],
+    "f1": 0.6666666666666666,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572820512ca10214002d9e75",
+    "kind": "answerable",
+    "question": "How much of Jacksonville is made up of water?",
+    "found": true,
+    "answer": "13.34%",
+    "cited": [
+     21,
+     15
+    ],
+    "retrieved": [
+     21,
+     2,
+     15,
+     16
+    ],
+    "generation_ms": 1586.9768999982625,
+    "notes": [],
+    "gold": [
+     "13.34%"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293e983f37b3190047818e",
+    "kind": "answerable",
+    "question": "How sure did the statement say scientists were that temperatures would keep rising?",
+    "found": true,
+    "answer": "at least 90%",
+    "cited": [
+     55
+    ],
+    "retrieved": [
+     55,
+     54,
+     66,
+     61
+    ],
+    "generation_ms": 1500.8122000144795,
+    "notes": [],
+    "gold": [
+     "at least 90%",
+     "at least 90% certain"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293e983f37b3190047818f",
+    "kind": "answerable",
+    "question": "How much did the statement predict global surface temperature would increase by 2100?",
+    "found": true,
+    "answer": "about 0.3 °C per decade during the [21st] century.",
+    "cited": [
+     53
+    ],
+    "retrieved": [
+     55,
+     53,
+     54,
+     67
+    ],
+    "generation_ms": 1856.848799972795,
+    "notes": [],
+    "gold": [
+     "1.4 and 5.8 °C",
+     "between 1.4 and 5.8 °C",
+     "between 1.4 and 5.8 °C above 1990 levels"
+    ],
+    "f1": 0.16666666666666666,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "57092322efce8f15003a7db3",
+    "kind": "answerable",
+    "question": "What is the name of the holding company for BSkyB?",
+    "found": true,
+    "answer": "Sky plc",
+    "cited": [
+     98
+    ],
+    "retrieved": [
+     98,
+     101,
+     105,
+     114
+    ],
+    "generation_ms": 1330.611899960786,
+    "notes": [],
+    "gold": [
+     "British Sky Broadcasting Group plc",
+     "Sky plc"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57097051ed30961900e84135",
+    "kind": "answerable",
+    "question": "Who did BSkyB compete with initially?",
+    "found": true,
+    "answer": "ONdigital (later ITV Digital)",
+    "cited": [
+     114
+    ],
+    "retrieved": [
+     100,
+     114,
+     109,
+     101
+    ],
+    "generation_ms": 1494.7023000568151,
+    "notes": [],
+    "gold": [
+     "ONdigital"
+    ],
+    "f1": 0.4,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293bc91d0469140077919f",
+    "kind": "answerable",
+    "question": "When did Pachauri resign as chair of the IPCC?",
+    "found": true,
+    "answer": "February 2015",
+    "cited": [
+     49,
+     59
+    ],
+    "retrieved": [
+     49,
+     56,
+     59,
+     50
+    ],
+    "generation_ms": 1547.0334999263287,
+    "notes": [],
+    "gold": [
+     "February 2015"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726ea985951b619008f8262",
+    "kind": "answerable",
+    "question": "Where do a majority of consultant pharmacists tend to work?",
+    "found": true,
+    "answer": "nursing homes",
+    "cited": [
+     36,
+     35
+    ],
+    "retrieved": [
+     36,
+     46,
+     35,
+     44
+    ],
+    "generation_ms": 1664.5515999989584,
+    "notes": [],
+    "gold": [
+     "nursing homes"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726356938643c19005ad301",
+    "kind": "answerable",
+    "question": "In cases with shared medium how is it delivered ",
+    "found": true,
+    "answer": "In cases with shared medium, the packets may be delivered according to a multiple access scheme.",
+    "cited": [
+     75
+    ],
+    "retrieved": [
+     75,
+     78,
+     79,
+     39
+    ],
+    "generation_ms": 2003.5835999296978,
+    "notes": [],
+    "gold": [
+     "according to a multiple access scheme",
+     "multiple access scheme",
+     "the packets may be delivered according to a multiple access scheme"
+    ],
+    "f1": 0.782608695652174,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572629c6271a42140099d6a3",
+    "kind": "answerable",
+    "question": "What did Donald Davies Develop",
+    "found": true,
+    "answer": "Donald Davies developed packet switching.",
+    "cited": [
+     76
+    ],
+    "retrieved": [
+     9,
+     73,
+     76,
+     115
+    ],
+    "generation_ms": 1426.2026000069454,
+    "notes": [],
+    "gold": [
+     "independently developed the same message routing methodology as developed by Baran",
+     "message routing methodology",
+     "the same message routing methodology as developed by Baran"
+    ],
+    "f1": 0.15384615384615385,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293b843f37b31900478133",
+    "kind": "answerable",
+    "question": "What organization is the IPCC a part of?",
+    "found": true,
+    "answer": "the United Nations",
+    "cited": [
+     48
+    ],
+    "retrieved": [
+     48,
+     50,
+     51,
+     56
+    ],
+    "generation_ms": 1399.2720000678673,
+    "notes": [],
+    "gold": [
+     "the United Nations"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572643de5951261400b5195b",
+    "kind": "answerable",
+    "question": "Who developed DATAPAC",
+    "found": true,
+    "answer": "Bell Northern Research",
+    "cited": [
+     92
+    ],
+    "retrieved": [
+     87,
+     86,
+     92,
+     91
+    ],
+    "generation_ms": 1529.1129000252113,
+    "notes": [],
+    "gold": [
+     "Bell Northern Research",
+     "DATAPAC was developed by Bell Northern Research"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "570960cf200fba1400367f04",
+    "kind": "answerable",
+    "question": "What did Microsoft announce that it would rename Sky Drive Pro to?",
+    "found": true,
+    "answer": "OneDrive for Business",
+    "cited": [
+     104
+    ],
+    "retrieved": [
+     103,
+     104,
+     98,
+     100
+    ],
+    "generation_ms": 1542.2654999420047,
+    "notes": [],
+    "gold": [
+     "OneDrive for Business"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57263fd138643c19005ad37c",
+    "kind": "answerable",
+    "question": "The 4 sales and service centers are viewed as ",
+    "found": true,
+    "answer": "four computer sales and service centers",
+    "cited": [
+     87
+    ],
+    "retrieved": [
+     87,
+     116,
+     109,
+     103
+    ],
+    "generation_ms": 1537.921000039205,
+    "notes": [],
+    "gold": [
+     "the world's first commercial online service",
+     "world's first commercial online service"
+    ],
+    "f1": 0.1818181818181818,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726eb4b5951b619008f826e",
+    "kind": "answerable",
+    "question": "What is one reason a patient might choose an internet pharmacy?",
+    "found": true,
+    "answer": "to avoid the 'inconvenience' of visiting a doctor or to obtain medications which their doctors were unwilling to prescribe.",
+    "cited": [
+     37,
+     38
+    ],
+    "retrieved": [
+     37,
+     43,
+     38,
+     46
+    ],
+    "generation_ms": 2429.562000092119,
+    "notes": [],
+    "gold": [
+     "another customer might overhear about the drugs that they take",
+     "homebound",
+     "more convenient and private method"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57096505ed30961900e84086",
+    "kind": "answerable",
+    "question": "When are the new Sky Q products going to be available?",
+    "found": true,
+    "answer": "2016",
+    "cited": [
+     105,
+     106
+    ],
+    "retrieved": [
+     106,
+     104,
+     105,
+     101
+    ],
+    "generation_ms": 1508.4279000293463,
+    "notes": [],
+    "gold": [
+     "2016",
+     "in 2016"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57263dcd89a1e219009ac5a3",
+    "kind": "answerable",
+    "question": "What was a first for this network ",
+    "found": true,
+    "answer": "DECnet",
+    "cited": [
+     86
+    ],
+    "retrieved": [
+     86,
+     95,
+     89,
+     88
+    ],
+    "generation_ms": 1288.6520000174642,
+    "notes": [],
+    "gold": [
+     "hosts responsible for reliable delivery of data",
+     "the first network to make the hosts responsible for reliable delivery of data",
+     "to make the hosts responsible for reliable delivery of data, rather than the network itself"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5729517d6aef051400154cc9",
+    "kind": "answerable",
+    "question": "What can the IPCC's report deadlines cause to be omitted?",
+    "found": true,
+    "answer": "any significant new evidence or events that change our understanding of climate science",
+    "cited": [
+     71
+    ],
+    "retrieved": [
+     71,
+     56,
+     58,
+     57
+    ],
+    "generation_ms": 1738.1290999474004,
+    "notes": [],
+    "gold": [
+     "significant new evidence or events that change our understanding",
+     "significant new evidence or events that change our understanding of climate science"
+    ],
+    "f1": 0.9600000000000001,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726deed5951b619008f80c6",
+    "kind": "answerable",
+    "question": "Where is the oldest pharmacy stated to be located?",
+    "found": true,
+    "answer": "Florence, Italy",
+    "cited": [
+     43,
+     30
+    ],
+    "retrieved": [
+     43,
+     30,
+     46,
+     31
+    ],
+    "generation_ms": 1479.7783000394702,
+    "notes": [],
+    "gold": [
+     "Church of Santa Maria Novella in Florence, Italy",
+     "Florence, Italy"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726f48df1498d1400e8f0db",
+    "kind": "answerable",
+    "question": "Who do most jurisdictions say can give scheduled drugs to the public?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     42,
+     41,
+     37,
+     31
+    ],
+    "generation_ms": 1097.8244999423623,
+    "notes": [],
+    "gold": [
+     "only pharmacists",
+     "only pharmacists may supply scheduled pharmaceuticals to the public"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "57281edd3acd2414000df4ee",
+    "kind": "answerable",
+    "question": "What was the name of the approved measure that helped cover the cost of major city projects?",
+    "found": true,
+    "answer": "Better Jacksonville Plan",
+    "cited": [
+     15
+    ],
+    "retrieved": [
+     15,
+     12,
+     129,
+     14
+    ],
+    "generation_ms": 1332.732499926351,
+    "notes": [],
+    "gold": [
+     "Better Jacksonville Plan",
+     "The Better Jacksonville Plan"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572632ceec44d21400f3dc30",
+    "kind": "answerable",
+    "question": "What was the goal of the system ",
+    "found": true,
+    "answer": "to provide a fault-tolerant, efficient routing method for telecommunication messages",
+    "cited": [
+     73
+    ],
+    "retrieved": [
+     48,
+     87,
+     73,
+     44
+    ],
+    "generation_ms": 1850.6556999636814,
+    "notes": [],
+    "gold": [
+     "provide a fault-tolerant, efficient routing method for telecommunication messages",
+     "to provide a fault-tolerant, efficient routing method for telecommunication messages"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "570967c4ed30961900e840bc",
+    "kind": "answerable",
+    "question": "What satellite enabled Sky Digital to launch an all new digital service?",
+    "found": true,
+    "answer": "Astra 2A",
+    "cited": [
+     108,
+     107
+    ],
+    "retrieved": [
+     108,
+     107,
+     104,
+     106
+    ],
+    "generation_ms": 1496.8733000569046,
+    "notes": [],
+    "gold": [
+     "Eutelsat's Eurobird 1"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293f353f37b3190047819d",
+    "kind": "answerable",
+    "question": "Who responded to Lindzen's criticisms?",
+    "found": true,
+    "answer": "John Houghton",
+    "cited": [
+     56
+    ],
+    "retrieved": [
+     56,
+     55,
+     63,
+     116
+    ],
+    "generation_ms": 1349.9165000393987,
+    "notes": [],
+    "gold": [
+     "John Houghton",
+     "John Houghton,"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57097d63ed30961900e841fe",
+    "kind": "answerable",
+    "question": "What company agreed to terminate high court proceedings with BSkyB?",
+    "found": true,
+    "answer": "Virgin Media",
+    "cited": [
+     118
+    ],
+    "retrieved": [
+     98,
+     103,
+     118,
+     101
+    ],
+    "generation_ms": 1207.8544999239966,
+    "notes": [],
+    "gold": [
+     "Virgin Media"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726d8bd708984140094d35f",
+    "kind": "answerable",
+    "question": "What else was used by pharmas?",
+    "found": true,
+    "answer": "The Greek word Pharmakeia derives from pharmakon (φάρμακον), meaning 'drug', 'medicine' (or 'poison').",
+    "cited": [
+     23,
+     24
+    ],
+    "retrieved": [
+     23,
+     24,
+     47,
+     46
+    ],
+    "generation_ms": 2915.1361999101937,
+    "notes": [],
+    "gold": [
+     "many other herbs",
+     "many other herbs not listed",
+     "other herbs",
+     "other herbs not listed"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572941273f37b319004781ae",
+    "kind": "answerable",
+    "question": "What direction did Watson say the mistake went in?",
+    "found": true,
+    "answer": "in the direction of making it seem like climate change is more serious",
+    "cited": [
+     59
+    ],
+    "retrieved": [
+     59,
+     58,
+     5,
+     56
+    ],
+    "generation_ms": 1982.9685000004247,
+    "notes": [],
+    "gold": [
+     "making it seem like climate change is more serious by overstating the impact",
+     "the direction of making it seem like climate change is more serious"
+    ],
+    "f1": 0.9565217391304348,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572647e2dd62a815002e805c",
+    "kind": "answerable",
+    "question": "What is NSFNET",
+    "found": true,
+    "answer": "NSFNET was a program of coordinated, evolving projects sponsored by the National Science Foundation (NSF) beginning in 1985 to promote advanced research and education networking in the United States.",
+    "cited": [
+     95
+    ],
+    "retrieved": [
+     95,
+     110,
+     89,
+     101
+    ],
+    "generation_ms": 3538.871100055985,
+    "notes": [],
+    "gold": [
+     "National Science Foundation Network",
+     "The National Science Foundation Network"
+    ],
+    "f1": 0.19999999999999998,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726414e271a42140099d7e7",
+    "kind": "answerable",
+    "question": "What set the stage for Merits role in NSFNET",
+    "found": true,
+    "answer": "The development of Telenet set the stage for Merit's role in the NSFNET project starting in the mid-1980s.",
+    "cited": [
+     89
+    ],
+    "retrieved": [
+     107,
+     106,
+     89,
+     132
+    ],
+    "generation_ms": 2883.531600004062,
+    "notes": [],
+    "gold": [
+     "Ethernet attached hosts, and eventually TCP/IP and additional public universities in Michigan join the network",
+     "TCP/IP",
+     "the network was enhanced"
+    ],
+    "f1": 0.07142857142857142,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57274e0d708984140094dbe5",
+    "kind": "answerable",
+    "question": "The modern trend in design is toward integration of what?",
+    "found": true,
+    "answer": "previously separated specialties",
+    "cited": [
+     126,
+     127
+    ],
+    "retrieved": [
+     126,
+     125,
+     127,
+     128
+    ],
+    "generation_ms": 1586.308499914594,
+    "notes": [],
+    "gold": [
+     "previously separated specialties",
+     "previously separated specialties, especially among large firms"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572826634b864d19001645c1",
+    "kind": "answerable",
+    "question": "What Jacksonville community is known for having heavy ties to the Navy?",
+    "found": true,
+    "answer": "Florida's largest Filipino American community",
+    "cited": [
+     21
+    ],
+    "retrieved": [
+     2,
+     21,
+     3,
+     15
+    ],
+    "generation_ms": 1675.7234000833705,
+    "notes": [],
+    "gold": [
+     "Filipino",
+     "Filipino community"
+    ],
+    "f1": 0.5714285714285715,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726f0e35951b619008f82f8",
+    "kind": "answerable",
+    "question": "What is one country that has been suggested for importation of medicines?",
+    "found": true,
+    "answer": "Canada",
+    "cited": [
+     39
+    ],
+    "retrieved": [
+     39,
+     28,
+     43,
+     45
+    ],
+    "generation_ms": 1389.8404999636114,
+    "notes": [],
+    "gold": [
+     "Canada"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572941273f37b319004781ad",
+    "kind": "answerable",
+    "question": "What was Robert Watson's role in the IPCC?",
+    "found": true,
+    "answer": "Former IPCC chairman",
+    "cited": [
+     59
+    ],
+    "retrieved": [
+     56,
+     48,
+     62,
+     59
+    ],
+    "generation_ms": 1376.8781999824569,
+    "notes": [],
+    "gold": [
+     "IPCC chairman",
+     "chairman"
+    ],
+    "f1": 0.8,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572821274b864d1900164514",
+    "kind": "answerable",
+    "question": "What makes the Wells Fargo Center stand out?",
+    "found": true,
+    "answer": "Its distinctive flared base making it the defining building in the Jacksonville skyline",
+    "cited": [
+     16
+    ],
+    "retrieved": [
+     101,
+     102,
+     16,
+     51
+    ],
+    "generation_ms": 1923.8409999525174,
+    "notes": [],
+    "gold": [
+     "distinctive flared base",
+     "its distinctive flared base"
+    ],
+    "f1": 0.5333333333333333,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57282358ff5b5019007d9ddf",
+    "kind": "answerable",
+    "question": "What is a common occurrence during summer days?",
+    "found": true,
+    "answer": "summer thunderstorms with torrential but brief downpups are common",
+    "cited": [
+     18,
+     17
+    ],
+    "retrieved": [
+     18,
+     17,
+     20,
+     8
+    ],
+    "generation_ms": 1929.2263999814168,
+    "notes": [],
+    "gold": [
+     "thunderstorms"
+    ],
+    "f1": 0.19999999999999998,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572744aff1498d1400e8f58a",
+    "kind": "answerable",
+    "question": "Dutch architect Janjaap Ruijssenaars's performative architecture 3D-printed building is scheduled to be built when?",
+    "found": true,
+    "answer": "2014",
+    "cited": [
+     125,
+     124
+    ],
+    "retrieved": [
+     125,
+     124,
+     119,
+     17
+    ],
+    "generation_ms": 1481.0296999057755,
+    "notes": [],
+    "gold": [
+     "2014",
+     "Working versions of 3D-printing building technology are already printing"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57096f37200fba1400367fe9",
+    "kind": "answerable",
+    "question": "Does BSkyB carry any control over the picture quality of a channel?",
+    "found": true,
+    "answer": "No",
+    "cited": [
+     114,
+     113
+    ],
+    "retrieved": [
+     114,
+     102,
+     113,
+     115
+    ],
+    "generation_ms": 1424.9348000157624,
+    "notes": [],
+    "gold": [
+     "BSkyB does not carry any control",
+     "not"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572648d1708984140094c15e",
+    "kind": "answerable",
+    "question": "What did vBNS do ",
+    "found": true,
+    "answer": "The vBNS came on line in April 1995 as part of a National Science Foundation (NSF) sponsored project to provide high-speed interconnection between NSF-sponsored supercomputing centers and select access points in the United States.",
+    "cited": [
+     96,
+     97
+    ],
+    "retrieved": [
+     97,
+     115,
+     96,
+     101
+    ],
+    "generation_ms": 3737.5360999722034,
+    "notes": [],
+    "gold": [
+     "high-speed interconnection",
+     "provide high-speed interconnection between NSF-sponsored supercomputing centers and select access points in the United States"
+    ],
+    "f1": 0.6222222222222222,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572820512ca10214002d9e76",
+    "kind": "answerable",
+    "question": "What town is surrounded by Jacksonville?",
+    "found": true,
+    "answer": "Baldwin",
+    "cited": [
+     15,
+     1
+    ],
+    "retrieved": [
+     15,
+     16,
+     1,
+     7
+    ],
+    "generation_ms": 1407.4232000857592,
+    "notes": [],
+    "gold": [
+     "Baldwin"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57096c95200fba1400367fbd",
+    "kind": "answerable",
+    "question": "What does a receiver have to be equipped with to view encrypted content?",
+    "found": true,
+    "answer": "a VideoGuard UK equipped receiver",
+    "cited": [
+     111
+    ],
+    "retrieved": [
+     111,
+     110,
+     104,
+     102
+    ],
+    "generation_ms": 1444.6255000075325,
+    "notes": [],
+    "gold": [
+     "VideoGuard UK"
+    ],
+    "f1": 0.6666666666666666,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293c246aef051400154bb9",
+    "kind": "answerable",
+    "question": "How many people attended the 2003 IPCC meeting?",
+    "found": true,
+    "answer": "350",
+    "cited": [
+     50
+    ],
+    "retrieved": [
+     50,
+     109,
+     68,
+     48
+    ],
+    "generation_ms": 1303.7547999992967,
+    "notes": [],
+    "gold": [
+     "350"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726fa525951b619008f83fa",
+    "kind": "answerable",
+    "question": "What countries use a red stylized A to signify pharmacy?",
+    "found": true,
+    "answer": "Germany and Austria",
+    "cited": [
+     46,
+     47
+    ],
+    "retrieved": [
+     47,
+     31,
+     46,
+     45
+    ],
+    "generation_ms": 1398.431499954313,
+    "notes": [],
+    "gold": [
+     "Germany and Austria"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572815d9ff5b5019007d9cbe",
+    "kind": "answerable",
+    "question": "What caused Jacksonville's tourism to become less desirable at the latter half of the 19th century?",
+    "found": true,
+    "answer": "Yellow fever outbreaks and extension of the Florida East Coast Railway drew visitors to other areas.",
+    "cited": [
+     8,
+     12
+    ],
+    "retrieved": [
+     8,
+     2,
+     11,
+     12
+    ],
+    "generation_ms": 1992.1949000563473,
+    "notes": [],
+    "gold": [
+     "yellow fever outbreaks"
+    ],
+    "f1": 0.33333333333333337,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726dcbddd62a815002e9322",
+    "kind": "answerable",
+    "question": "What put a hierarchical structure in place?",
+    "found": true,
+    "answer": "The Taihō Code (701) and re-stated in the Yōrō Code (718). Ranked positions in the pre-Heian Imperial court were established",
+    "cited": [
+     119,
+     122
+    ],
+    "retrieved": [
+     119,
+     122,
+     129,
+     27
+    ],
+    "generation_ms": 3065.716499928385,
+    "notes": [],
+    "gold": [
+     "Taihō Code",
+     "pre-Heian Imperial court",
+     "the pre-Heian Imperial court"
+    ],
+    "f1": 0.3,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "572949306aef051400154c6b",
+    "kind": "answerable",
+    "question": "When was the Third Assessment Report published?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     56,
+     62,
+     55,
+     59
+    ],
+    "generation_ms": 1161.8221999378875,
+    "notes": [],
+    "gold": [
+     "2001"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": false,
+    "citation_supported": false
+   },
+   {
+    "id": "57097051ed30961900e84136",
+    "kind": "answerable",
+    "question": "Within the 30 days how many digiboxes had been sold?",
+    "found": true,
+    "answer": "over 100,000",
+    "cited": [
+     115,
+     114
+    ],
+    "retrieved": [
+     115,
+     114,
+     105,
+     31
+    ],
+    "generation_ms": 1719.4788999622688,
+    "notes": [],
+    "gold": [
+     "100,000",
+     "over 100,000"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572827fc3acd2414000df5bb",
+    "kind": "answerable",
+    "question": "What portion of households in Jacksonville have only one person?",
+    "found": true,
+    "answer": "29.7%",
+    "cited": [
+     21
+    ],
+    "retrieved": [
+     21,
+     22,
+     3,
+     105
+    ],
+    "generation_ms": 1444.7037000209093,
+    "notes": [],
+    "gold": [
+     "29.7%"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57273d8bf1498d1400e8f4fe",
+    "kind": "answerable",
+    "question": "What are the three sectors of construction?",
+    "found": true,
+    "answer": "buildings, infrastructure and industrial",
+    "cited": [
+     120,
+     121
+    ],
+    "retrieved": [
+     120,
+     122,
+     121,
+     119
+    ],
+    "generation_ms": 1592.3091999720782,
+    "notes": [],
+    "gold": [
+     "buildings, infrastructure and industrial"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572810ec2ca10214002d9d0a",
+    "kind": "answerable",
+    "question": "When was the Jacksonville town charter approved?",
+    "found": true,
+    "answer": "February 9, 1832",
+    "cited": [
+     6,
+     15
+    ],
+    "retrieved": [
+     6,
+     7,
+     15,
+     16
+    ],
+    "generation_ms": 1740.3205999871716,
+    "notes": [],
+    "gold": [
+     "1832.",
+     "February 9, 1832"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726ddf6f1498d1400e8ee06",
+    "kind": "answerable",
+    "question": "Who authored the Liber servitoris?",
+    "found": true,
+    "answer": "Abu al-Qasim al-Zahrawi (Abulcasis)",
+    "cited": [
+     28
+    ],
+    "retrieved": [
+     28,
+     55,
+     48,
+     29
+    ],
+    "generation_ms": 1822.2487000748515,
+    "notes": [],
+    "gold": [
+     "Abu al-Qasim al-Zahrawi"
+    ],
+    "f1": 0.8571428571428571,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726e08e5951b619008f8110",
+    "kind": "answerable",
+    "question": "What responsibilities were pharmacy technicians formerly limited to?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     25,
+     31,
+     26,
+     45
+    ],
+    "generation_ms": 1182.16049997136,
+    "notes": [],
+    "gold": [
+     "communicating with patients",
+     "compounding/dispensing medications",
+     "within the dispensary compounding/dispensing medications"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "572753335951b619008f8855",
+    "kind": "answerable",
+    "question": "There are direct contractual links between who?",
+    "found": true,
+    "answer": "the architect's client and the main contractor",
+    "cited": [
+     133
+    ],
+    "retrieved": [
+     133,
+     134,
+     97,
+     80
+    ],
+    "generation_ms": 1667.5063000293449,
+    "notes": [],
+    "gold": [
+     "architect's client and the main contractor",
+     "the architect's client and the main contractor"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "570960cf200fba1400367f03",
+    "kind": "answerable",
+    "question": "What did Microsoft announce that it would rename Sky Drive to?",
+    "found": true,
+    "answer": "OneDrive",
+    "cited": [
+     104
+    ],
+    "retrieved": [
+     103,
+     104,
+     98,
+     100
+    ],
+    "generation_ms": 1347.9294000426307,
+    "notes": [],
+    "gold": [
+     "OneDrive"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57280e1aff5b5019007d9bec",
+    "kind": "answerable",
+    "question": "The area where Jacksonville currently sits has been inhabited for how many years?",
+    "found": true,
+    "answer": "thousands of years",
+    "cited": [
+     3
+    ],
+    "retrieved": [
+     3,
+     1,
+     15,
+     2
+    ],
+    "generation_ms": 1392.8673000773415,
+    "notes": [],
+    "gold": [
+     "thousands",
+     "thousands of years"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572742bd5951b619008f8788",
+    "kind": "answerable",
+    "question": "Site conditions, local regulations, economies of scale and the availability of skilled tradespeople all affect what?",
+    "found": true,
+    "answer": "cost of construction",
+    "cited": [
+     123,
+     124
+    ],
+    "retrieved": [
+     123,
+     119,
+     124,
+     51
+    ],
+    "generation_ms": 1392.7124000620097,
+    "notes": [],
+    "gold": [
+     "Cost of construction"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5728128cff5b5019007d9c76",
+    "kind": "answerable",
+    "question": "Supplies from Jacksonville were in support of which faction in the Civil War?",
+    "found": true,
+    "answer": "Confederate",
+    "cited": [
+     6,
+     7
+    ],
+    "retrieved": [
+     6,
+     7,
+     8,
+     5
+    ],
+    "generation_ms": 1461.2360000610352,
+    "notes": [],
+    "gold": [
+     "Confederate",
+     "the Confederate cause"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5727cb4b2ca10214002d9676",
+    "kind": "answerable",
+    "question": "What river runs alongside Jacksonville?",
+    "found": true,
+    "answer": "St. Johns River",
+    "cited": [
+     16,
+     1,
+     5,
+     3
+    ],
+    "retrieved": [
+     16,
+     1,
+     5,
+     3
+    ],
+    "generation_ms": 1750.6117000011727,
+    "notes": [],
+    "gold": [
+     "St. Johns",
+     "St. Johns River"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726356938643c19005ad2ff",
+    "kind": "answerable",
+    "question": "How is packet mode communication implemented ",
+    "found": true,
+    "answer": "Packet mode communication may be implemented with or without intermediate forwarding nodes (packet switches or routers).",
+    "cited": [
+     74
+    ],
+    "retrieved": [
+     77,
+     74,
+     76,
+     85
+    ],
+    "generation_ms": 1906.9859000155702,
+    "notes": [],
+    "gold": [
+     "with or without intermediate forwarding nodes"
+    ],
+    "f1": 0.5454545454545454,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57263cfcec44d21400f3dc90",
+    "kind": "answerable",
+    "question": "This type of system is known as ",
+    "found": true,
+    "answer": "virtual call system",
+    "cited": [
+     84,
+     85
+    ],
+    "retrieved": [
+     85,
+     84,
+     93,
+     78
+    ],
+    "generation_ms": 1483.8188999565318,
+    "notes": [],
+    "gold": [
+     "a plug-n-play system",
+     "plug-n-play"
+    ],
+    "f1": 0.4,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57097b50200fba140036804d",
+    "kind": "answerable",
+    "question": "How many homes had BSkyB's direct-to-home satellite service available to them in 2010?",
+    "found": true,
+    "answer": "10 million",
+    "cited": [
+     101
+    ],
+    "retrieved": [
+     116,
+     101,
+     109,
+     100
+    ],
+    "generation_ms": 1378.615399939008,
+    "notes": [],
+    "gold": [
+     "10 million"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "57294279af94a219006aa20d",
+    "kind": "answerable",
+    "question": "What Senate committee did Singer speak to in July 2000?",
+    "found": true,
+    "answer": "United States Senate Committee on Commerce, Science and Transportation",
+    "cited": [
+     62
+    ],
+    "retrieved": [
+     62,
+     63,
+     105,
+     70
+    ],
+    "generation_ms": 1645.070599974133,
+    "notes": [],
+    "gold": [
+     "Committee on Commerce, Science and Transportation",
+     "United States Senate Committee on Commerce, Science and Transportation"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57096f37200fba1400367fe8",
+    "kind": "answerable",
+    "question": "Does BSkyB carry any control over a channels content?",
+    "found": true,
+    "answer": "no",
+    "cited": [
+     114
+    ],
+    "retrieved": [
+     102,
+     113,
+     110,
+     114
+    ],
+    "generation_ms": 1208.5891999304295,
+    "notes": [],
+    "gold": [
+     "BSkyB does not carry any control",
+     "not"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726414e271a42140099d7e5",
+    "kind": "answerable",
+    "question": "WHy was the Merit network formed in Michigan ",
+    "found": true,
+    "answer": "to explore computer networking between three of Michigan's public universities as a means to help the state's educational and economic development.",
+    "cited": [
+     88
+    ],
+    "retrieved": [
+     88,
+     89,
+     87,
+     86
+    ],
+    "generation_ms": 2315.6964000081643,
+    "notes": [],
+    "gold": [
+     "as a means to help the state's educational and economic development",
+     "explore computer networking",
+     "to explore computer networking between three of Michigan's public universities"
+    ],
+    "f1": 0.6896551724137931,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5709686c200fba1400367f7a",
+    "kind": "answerable",
+    "question": "What was the number of customers that the BBC  reported had yet to receive the service due to failed deliveries?",
+    "found": true,
+    "answer": "17,000",
+    "cited": [
+     109,
+     108
+    ],
+    "retrieved": [
+     109,
+     116,
+     108,
+     105
+    ],
+    "generation_ms": 1763.1842999253422,
+    "notes": [],
+    "gold": [
+     "17,000"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "570963a5200fba1400367f35",
+    "kind": "answerable",
+    "question": "How many customers does Sky UK Limited have as a pay-TV broadcaster as of 2015?",
+    "found": true,
+    "answer": "11 million",
+    "cited": [
+     105,
+     100
+    ],
+    "retrieved": [
+     105,
+     98,
+     101,
+     100
+    ],
+    "generation_ms": 1465.69520002231,
+    "notes": [],
+    "gold": [
+     "11 million",
+     "11 million customers"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726f868dd62a815002e9685",
+    "kind": "answerable",
+    "question": "What responsibilities are pharmacists believed to be taking on more in the future?",
+    "found": true,
+    "answer": "pharmacists are increasingly expected to be compensated for their patient care skills",
+    "cited": [
+     44
+    ],
+    "retrieved": [
+     36,
+     44,
+     32,
+     35
+    ],
+    "generation_ms": 2006.9651999510825,
+    "notes": [],
+    "gold": [
+     "increasingly expected to be compensated for their patient care skills",
+     "patient care skills",
+     "pharmacists are increasingly expected to be compensated for their patient care skills"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57263fd138643c19005ad37b",
+    "kind": "answerable",
+    "question": "What was Warner Sinback",
+    "found": true,
+    "answer": "a high-level marketing manager",
+    "cited": [
+     88,
+     87
+    ],
+    "retrieved": [
+     88,
+     87,
+     104,
+     86
+    ],
+    "generation_ms": 1600.5216999910772,
+    "notes": [],
+    "gold": [
+     "a data network",
+     "a data network based on this voice-phone network was designed to connect GE's four computer sales and service centers"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "570963a5200fba1400367f34",
+    "kind": "answerable",
+    "question": "What kind of company is Sky UK Limited?",
+    "found": true,
+    "answer": "a British telecommunications company",
+    "cited": [
+     105
+    ],
+    "retrieved": [
+     98,
+     105,
+     106,
+     101
+    ],
+    "generation_ms": 1559.2521000653505,
+    "notes": [],
+    "gold": [
+     "British telecommunications company",
+     "telecommunications"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726f36cdd62a815002e95fe",
+    "kind": "answerable",
+    "question": "What is the fastest growing area in the pharmaceutical industry?",
+    "found": true,
+    "answer": "specialty drugs",
+    "cited": [
+     41,
+     40
+    ],
+    "retrieved": [
+     41,
+     46,
+     40,
+     15
+    ],
+    "generation_ms": 1770.9290999919176,
+    "notes": [],
+    "gold": [
+     "specialty pharmacies"
+    ],
+    "f1": 0.5,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "570967c4ed30961900e840bd",
+    "kind": "answerable",
+    "question": "How many television and radio channels could the new digital service carry?",
+    "found": true,
+    "answer": "hundreds",
+    "cited": [
+     108
+    ],
+    "retrieved": [
+     108,
+     105,
+     110,
+     115
+    ],
+    "generation_ms": 1640.3165999799967,
+    "notes": [],
+    "gold": [
+     "hundreds"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572940973f37b319004781a5",
+    "kind": "answerable",
+    "question": "What did the IPCC say was mistaken?",
+    "found": true,
+    "answer": "The mistakes all appear to have gone in the direction of making it seem like climate change is more serious by overstating the impact.",
+    "cited": [
+     59
+    ],
+    "retrieved": [
+     56,
+     59,
+     62,
+     67
+    ],
+    "generation_ms": 3003.4521999768913,
+    "notes": [],
+    "gold": [
+     "the date"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": false,
+    "citation_supported": false
+   },
+   {
+    "id": "57293d116aef051400154bcb",
+    "kind": "answerable",
+    "question": "What kind of non-peer-reviewed sources does the IPCC use?",
+    "found": true,
+    "answer": "non-peer-reviewed sources (the 'grey literature')",
+    "cited": [
+     52,
+     51
+    ],
+    "retrieved": [
+     52,
+     51,
+     101,
+     56
+    ],
+    "generation_ms": 2285.6963999802247,
+    "notes": [],
+    "gold": [
+     "model results",
+     "model results, reports from government agencies and non-governmental organizations, and industry journals"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572810ec2ca10214002d9d07",
+    "kind": "answerable",
+    "question": "Soon after gaining Florida, what did the English do?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     5,
+     6,
+     103,
+     104
+    ],
+    "generation_ms": 1255.5292000761256,
+    "notes": [],
+    "gold": [
+     "constructed the King's Road"
+    ],
+    "f1": 0.0,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "5709686c200fba1400367f79",
+    "kind": "answerable",
+    "question": "What was the name of the set top box manufacturer that BSkyB was having issues with?",
+    "found": true,
+    "answer": "Thomson",
+    "cited": [
+     109
+    ],
+    "retrieved": [
+     109,
+     106,
+     107,
+     115
+    ],
+    "generation_ms": 1512.609599973075,
+    "notes": [],
+    "gold": [
+     "STB",
+     "Thomson"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293f353f37b3190047819f",
+    "kind": "answerable",
+    "question": "What did Houghton say is necessary for any changes to the SPM?",
+    "found": true,
+    "answer": "any changes to the SPM must be supported by scientific evidence.",
+    "cited": [
+     71
+    ],
+    "retrieved": [
+     56,
+     71,
+     80,
+     100
+    ],
+    "generation_ms": 1855.740600032732,
+    "notes": [],
+    "gold": [
+     "must be supported by scientific evidence",
+     "scientific evidence"
+    ],
+    "f1": 0.7499999999999999,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": false
+   },
+   {
+    "id": "5726e985dd62a815002e94dc",
+    "kind": "answerable",
+    "question": "When was ambulatory care pharmacy approved as its own certification?",
+    "found": true,
+    "answer": "In 2011",
+    "cited": [
+     35
+    ],
+    "retrieved": [
+     35,
+     46,
+     25,
+     33
+    ],
+    "generation_ms": 1590.2634999947622,
+    "notes": [],
+    "gold": [
+     "2011"
+    ],
+    "f1": 0.6666666666666666,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726fa525951b619008f83f7",
+    "kind": "answerable",
+    "question": "What are the two symbols that signify pharmacy in English-speaking countries?",
+    "found": true,
+    "answer": "mortar and pestle and ℞ (recipere) character",
+    "cited": [
+     47,
+     46
+    ],
+    "retrieved": [
+     47,
+     46,
+     31,
+     23
+    ],
+    "generation_ms": 2237.7152999397367,
+    "notes": [],
+    "gold": [
+     "mortar and pestle and the ℞ (recipere) character",
+     "the mortar and pestle and the ℞ (recipere) character"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57263b1638643c19005ad334",
+    "kind": "answerable",
+    "question": "What were X.25 and Frame relay used for ",
+    "found": true,
+    "answer": "X.25 was used at the network layer for connection-oriented operations, while Frame Relay was used at the data link layer.",
+    "cited": [
+     82,
+     80,
+     81
+    ],
+    "retrieved": [
+     82,
+     80,
+     81,
+     92
+    ],
+    "generation_ms": 2891.416299971752,
+    "notes": [],
+    "gold": [
+     "Frame Relay was used to interconnect LANs across wide area networks. However, X.25 and well as Frame Relay have been supplanted",
+     "provide connection-oriented operations",
+     "standardized interface"
+    ],
+    "f1": 0.25641025641025644,
+    "em": 0.0,
+    "contains_gold": false,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57293c246aef051400154bba",
+    "kind": "answerable",
+    "question": "What kind of people attend the IPCC meetings?",
+    "found": true,
+    "answer": "government officials and climate change experts",
+    "cited": [
+     50,
+     49,
+     48
+    ],
+    "retrieved": [
+     50,
+     49,
+     48,
+     68
+    ],
+    "generation_ms": 1966.3313999772072,
+    "notes": [],
+    "gold": [
+     "government officials and climate change experts"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5726d8bd708984140094d35d",
+    "kind": "answerable",
+    "question": "What did the Greek root pharmakos imply?",
+    "found": true,
+    "answer": "The original Greek roots from pharmakos imply sorcery or even poison.",
+    "cited": [
+     23,
+     47
+    ],
+    "retrieved": [
+     23,
+     24,
+     26,
+     47
+    ],
+    "generation_ms": 2083.9520000154153,
+    "notes": [],
+    "gold": [
+     "sorcery",
+     "sorcery or even poison"
+    ],
+    "f1": 0.5714285714285715,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "572744aff1498d1400e8f58b",
+    "kind": "answerable",
+    "question": "Working versions of 3D-printing building technology are already printing how much building material per hour?",
+    "found": true,
+    "answer": "2 metres (6 ft 7 in) of building material per hour",
+    "cited": [
+     124
+    ],
+    "retrieved": [
+     124,
+     125,
+     123,
+     17
+    ],
+    "generation_ms": 1978.5458999685943,
+    "notes": [],
+    "gold": [
+     "2 metres (6 ft 7 in)"
+    ],
+    "f1": 0.7058823529411764,
+    "em": 0.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5729506d6aef051400154cae",
+    "kind": "answerable",
+    "question": "What conflicts did the ozone mitigation reduce?",
+    "found": true,
+    "answer": "regional burden sharing conflicts",
+    "cited": [
+     69,
+     68
+    ],
+    "retrieved": [
+     69,
+     70,
+     68,
+     49
+    ],
+    "generation_ms": 1585.6716999551281,
+    "notes": [],
+    "gold": [
+     "regional burden sharing conflicts",
+     "varying regional cost-benefit analysis and burden-sharing conflicts with regard to the distribution of emission reductions"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57096e1ced30961900e84105",
+    "kind": "answerable",
+    "question": "Who was given the highlights of most of the matches?",
+    "found": true,
+    "answer": "the BBC",
+    "cited": [
+     112
+    ],
+    "retrieved": [
+     112,
+     110,
+     28,
+     35
+    ],
+    "generation_ms": 1492.6728999707848,
+    "notes": [],
+    "gold": [
+     "BBC",
+     "The BBC"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "57094a79efce8f15003a7dc5",
+    "kind": "answerable",
+    "question": "How many of the six total packages available to broadcasters was Setanta awarded?",
+    "found": true,
+    "answer": "two",
+    "cited": [
+     99,
+     98
+    ],
+    "retrieved": [
+     99,
+     98,
+     110,
+     108
+    ],
+    "generation_ms": 1452.4874999187887,
+    "notes": [],
+    "gold": [
+     "two"
+    ],
+    "f1": 1.0,
+    "em": 1.0,
+    "contains_gold": true,
+    "gold_in_context": true,
+    "citation_supported": true
+   },
+   {
+    "id": "5a6ce4164eec6b001a80a681",
+    "kind": "unanswerable",
+    "question": "Who do clinical pharmacists never work with?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     34,
+     32,
+     36,
+     44
+    ],
+    "generation_ms": 1119.780300068669,
+    "notes": []
+   },
+   {
+    "id": "5a2c3d73bfd06b001a5aea8b",
+    "kind": "unanswerable",
+    "question": "When was NTL Telewest rebranded from Virgin Media?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     110,
+     115,
+     114,
+     102
+    ],
+    "generation_ms": 1248.331900103949,
+    "notes": []
+   },
+   {
+    "id": "5a3e3907378766001a002503",
+    "kind": "unanswerable",
+    "question": "What 2011 report was requested by the IPCC?",
+    "found": true,
+    "answer": "the Special Report on Renewable Energy Sources and Climate Change Mitigation (SRREN) and the Special Report on Managing Risks of Extreme Events and Disasters to Advance Climate Change Adaptation (SREX)",
+    "cited": [
+     57,
+     56
+    ],
+    "retrieved": [
+     57,
+     56,
+     58,
+     62
+    ],
+    "generation_ms": 3358.418200048618,
+    "notes": []
+   },
+   {
+    "id": "5a668682f038b7001ab0bf4e",
+    "kind": "unanswerable",
+    "question": "Frame Relay requires a handshake from what?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     80,
+     83,
+     81,
+     82
+    ],
+    "generation_ms": 1379.1567999869585,
+    "notes": []
+   },
+   {
+    "id": "5a25bb0bef59cd001a623cb4",
+    "kind": "unanswerable",
+    "question": "What are some conditions that make the availability of skilled tradespeople vary?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     123,
+     31,
+     126,
+     124
+    ],
+    "generation_ms": 1138.689799932763,
+    "notes": []
+   },
+   {
+    "id": "5a6ce2ec4eec6b001a80a678",
+    "kind": "unanswerable",
+    "question": "What types of pharmacy functions have never been outsourced?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     38,
+     33,
+     46,
+     28
+    ],
+    "generation_ms": 1157.2260999819264,
+    "notes": []
+   },
+   {
+    "id": "5a3e3907378766001a0024ff",
+    "kind": "unanswerable",
+    "question": "Which organization only has the responsibility for writing climate assessment reports?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     56,
+     48,
+     51,
+     57
+    ],
+    "generation_ms": 1161.6455999901518,
+    "notes": []
+   },
+   {
+    "id": "5a25ab1bef59cd001a623c36",
+    "kind": "unanswerable",
+    "question": "What can residential and non-residential also be broken into?",
+    "found": true,
+    "answer": "residential and non-residential (commercial/institutional)",
+    "cited": [
+     135,
+     120
+    ],
+    "retrieved": [
+     135,
+     130,
+     120,
+     123
+    ],
+    "generation_ms": 1904.0416999487206,
+    "notes": []
+   },
+   {
+    "id": "5a2c3a5cbfd06b001a5aea7b",
+    "kind": "unanswerable",
+    "question": "What is available as stand-alone DVB CAMs?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     101,
+     102,
+     117,
+     100
+    ],
+    "generation_ms": 1164.642499992624,
+    "notes": []
+   },
+   {
+    "id": "5a550c52134fea001a0e1859",
+    "kind": "unanswerable",
+    "question": "What does the node read?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     79,
+     93,
+     82,
+     78
+    ],
+    "generation_ms": 1155.9214000590146,
+    "notes": []
+   },
+   {
+    "id": "5a3e40d1378766001a00251e",
+    "kind": "unanswerable",
+    "question": "What year was the third assessment report published?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     57,
+     59,
+     56,
+     67
+    ],
+    "generation_ms": 1194.0829999512061,
+    "notes": []
+   },
+   {
+    "id": "5a667761846392001a1e1c37",
+    "kind": "unanswerable",
+    "question": "Circuit switching charges a fee for transferring what kind of information?",
+    "found": true,
+    "answer": "a unit of connection time",
+    "cited": [
+     79,
+     74
+    ],
+    "retrieved": [
+     74,
+     79,
+     73,
+     101
+    ],
+    "generation_ms": 1641.1892999894917,
+    "notes": []
+   },
+   {
+    "id": "5a3e3614378766001a0024eb",
+    "kind": "unanswerable",
+    "question": "In what year did 12 national science academies issue a joint statement on climate change?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     54,
+     48,
+     71,
+     63
+    ],
+    "generation_ms": 1266.7308000382036,
+    "notes": []
+   },
+   {
+    "id": "5a669ca9f038b7001ab0c058",
+    "kind": "unanswerable",
+    "question": "What was constructed to supported NSF in 1985-1999?",
+    "found": true,
+    "answer": "NSFNET",
+    "cited": [
+     96,
+     95
+    ],
+    "retrieved": [
+     96,
+     95,
+     97,
+     94
+    ],
+    "generation_ms": 1712.2724000364542,
+    "notes": []
+   },
+   {
+    "id": "5a6695e8f038b7001ab0c019",
+    "kind": "unanswerable",
+    "question": "TELENET and TRANSPAC were implemented with what?",
+    "found": true,
+    "answer": "X.25",
+    "cited": [
+     90,
+     91
+    ],
+    "retrieved": [
+     90,
+     89,
+     92,
+     91
+    ],
+    "generation_ms": 1872.1054999623448,
+    "notes": []
+   },
+   {
+    "id": "5a667f50846392001a1e1c6b",
+    "kind": "unanswerable",
+    "question": "What did Baran call his message routing methodology?",
+    "found": true,
+    "answer": "Baran called his message routing methodology distributed adaptive message block switching.",
+    "cited": [
+     73,
+     75
+    ],
+    "retrieved": [
+     73,
+     76,
+     75,
+     92
+    ],
+    "generation_ms": 1972.6307999808341,
+    "notes": []
+   },
+   {
+    "id": "5a2c36c4bfd06b001a5aea6a",
+    "kind": "unanswerable",
+    "question": "What service is a VideoGuard UK equipped receiver never able to decrypt?",
+    "found": true,
+    "answer": "other services",
+    "cited": [
+     111,
+     101
+    ],
+    "retrieved": [
+     111,
+     101,
+     102,
+     105
+    ],
+    "generation_ms": 1520.153599907644,
+    "notes": []
+   },
+   {
+    "id": "5a551a65134fea001a0e191c",
+    "kind": "unanswerable",
+    "question": "What was implemented with an X.25 interface? ",
+    "found": true,
+    "answer": "X.25",
+    "cited": [
+     80,
+     92
+    ],
+    "retrieved": [
+     80,
+     81,
+     92,
+     90
+    ],
+    "generation_ms": 1782.2245000861585,
+    "notes": []
+   },
+   {
+    "id": "5a1c836ab4fb5d0018714636",
+    "kind": "unanswerable",
+    "question": "Who did Jacksonville support with supplies during the Revolutionary war?",
+    "found": true,
+    "answer": "the Confederates",
+    "cited": [
+     6,
+     7
+    ],
+    "retrieved": [
+     6,
+     7,
+     8,
+     5
+    ],
+    "generation_ms": 1514.7666999837384,
+    "notes": []
+   },
+   {
+    "id": "5a25bb0bef59cd001a623cb6",
+    "kind": "unanswerable",
+    "question": "What needs to happen to prevent building authority regulations?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     130,
+     124,
+     123,
+     135
+    ],
+    "generation_ms": 1193.767899996601,
+    "notes": []
+   },
+   {
+    "id": "5a6cef5a4eec6b001a80a6fc",
+    "kind": "unanswerable",
+    "question": "Which provinces in Canada extend the rights of pharmacists in prescribing?",
+    "found": true,
+    "answer": "Alberta and British Columbia",
+    "cited": [
+     35,
+     45
+    ],
+    "retrieved": [
+     45,
+     35,
+     42,
+     44
+    ],
+    "generation_ms": 1692.4507999792695,
+    "notes": []
+   },
+   {
+    "id": "5a668b1df038b7001ab0bf8a",
+    "kind": "unanswerable",
+    "question": "Inter-network routing was what kind of system?",
+    "found": true,
+    "answer": "plug-n-play",
+    "cited": [
+     85
+    ],
+    "retrieved": [
+     76,
+     85,
+     73,
+     86
+    ],
+    "generation_ms": 1421.186299994588,
+    "notes": []
+   },
+   {
+    "id": "5a3e5697378766001a002596",
+    "kind": "unanswerable",
+    "question": "For how many years had temperatures been studied in the 2001 report?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     66,
+     61,
+     65,
+     60
+    ],
+    "generation_ms": 1191.3799999747425,
+    "notes": []
+   },
+   {
+    "id": "5a6ce9ab4eec6b001a80a6c2",
+    "kind": "unanswerable",
+    "question": "Who are FDA laws against importing medications not aimed at?",
+    "found": true,
+    "answer": "U.S. citizens",
+    "cited": [
+     39,
+     43
+    ],
+    "retrieved": [
+     39,
+     40,
+     41,
+     43
+    ],
+    "generation_ms": 1611.3548999419436,
+    "notes": []
+   },
+   {
+    "id": "5a6ce6164eec6b001a80a69a",
+    "kind": "unanswerable",
+    "question": "What is consultant pharmacy not concerned with?",
+    "found": true,
+    "answer": "Consultant pharmacy is not concerned with actual dispensing of drugs.",
+    "cited": [
+     36,
+     35
+    ],
+    "retrieved": [
+     36,
+     46,
+     35,
+     25
+    ],
+    "generation_ms": 2141.2226000102237,
+    "notes": []
+   },
+   {
+    "id": "5a6059ace9e1cc001a33cd38",
+    "kind": "unanswerable",
+    "question": "Was the RAND corporation prohibited from disclosing the research to anyone else except for the Air Force?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     88,
+     110,
+     63,
+     87
+    ],
+    "generation_ms": 1273.9842999726534,
+    "notes": []
+   },
+   {
+    "id": "5a2c0c2fbfd06b001a5ae99b",
+    "kind": "unanswerable",
+    "question": "Which company had a short legal battle with the European Commission?",
+    "found": true,
+    "answer": "BSkyB",
+    "cited": [
+     98,
+     105
+    ],
+    "retrieved": [
+     98,
+     7,
+     105,
+     104
+    ],
+    "generation_ms": 1907.8543999930844,
+    "notes": []
+   },
+   {
+    "id": "5a3e4c01378766001a00255d",
+    "kind": "unanswerable",
+    "question": "In which magazine did Oppenheimer defend the consensus approach?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     68,
+     69,
+     51,
+     67
+    ],
+    "generation_ms": 1295.7396999699995,
+    "notes": []
+   },
+   {
+    "id": "5a6cefd64eec6b001a80a709",
+    "kind": "unanswerable",
+    "question": "What countries use a blue stylized A to signify pharmacy?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     47,
+     31,
+     46,
+     40
+    ],
+    "generation_ms": 1126.374699990265,
+    "notes": []
+   },
+   {
+    "id": "5a3e3aa9378766001a00250a",
+    "kind": "unanswerable",
+    "question": "Which organization does the UNFCCC processes support?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     48,
+     57,
+     51,
+     50
+    ],
+    "generation_ms": 1199.9099000822753,
+    "notes": []
+   },
+   {
+    "id": "5a667761846392001a1e1c39",
+    "kind": "unanswerable",
+    "question": "What does packet switching pre-allocate?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     73,
+     74,
+     76,
+     79
+    ],
+    "generation_ms": 1234.7800999414176,
+    "notes": []
+   },
+   {
+    "id": "5a669d5cf038b7001ab0c061",
+    "kind": "unanswerable",
+    "question": "NSF installed one of the first in February 1999?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     97,
+     95,
+     88,
+     114
+    ],
+    "generation_ms": 1206.0791000258178,
+    "notes": []
+   },
+   {
+    "id": "5a6ceec84eec6b001a80a6f3",
+    "kind": "unanswerable",
+    "question": "What responsibilities are pharmacists believed to be taking less of in the future?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     36,
+     44,
+     35,
+     32
+    ],
+    "generation_ms": 1292.3059000167996,
+    "notes": []
+   },
+   {
+    "id": "5a2c3efbbfd06b001a5aea95",
+    "kind": "unanswerable",
+    "question": "What additional service did BSkyB offer besides HD channels that they claimed offered no value?",
+    "found": true,
+    "answer": "Video On Demand content",
+    "cited": [
+     103
+    ],
+    "retrieved": [
+     102,
+     100,
+     103,
+     115
+    ],
+    "generation_ms": 1742.84219997935,
+    "notes": []
+   },
+   {
+    "id": "5a6059ace9e1cc001a33cd34",
+    "kind": "unanswerable",
+    "question": "Did Baran develop this \"only\" for use by the Air Force?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     93,
+     101,
+     110,
+     104
+    ],
+    "generation_ms": 1174.7100000502542,
+    "notes": []
+   },
+   {
+    "id": "5a3e3907378766001a002502",
+    "kind": "unanswerable",
+    "question": "What is one of the two assessment reports published in 2011?",
+    "found": true,
+    "answer": "Special Report on Renewable Energy Sources and Climate Change Mitigation (SRREN) and the Special Report on Managing Risks of Extreme Events and Disasters to Advance Climate Change Adaptation (SREX)",
+    "cited": [
+     57
+    ],
+    "retrieved": [
+     56,
+     57,
+     71,
+     48
+    ],
+    "generation_ms": 3390.4294000240043,
+    "notes": []
+   },
+   {
+    "id": "5a234eef82b03a001a4aa76a",
+    "kind": "unanswerable",
+    "question": "What involves limited production with a designated purchase? ",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     98,
+     119,
+     58,
+     43
+    ],
+    "generation_ms": 1188.6487000156194,
+    "notes": []
+   },
+   {
+    "id": "5a3e5697378766001a002598",
+    "kind": "unanswerable",
+    "question": "Which projection overstated the rate at which temperatures would rise?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     66,
+     55,
+     61,
+     60
+    ],
+    "generation_ms": 1106.131499982439,
+    "notes": []
+   },
+   {
+    "id": "5a3e40d1378766001a00251d",
+    "kind": "unanswerable",
+    "question": "Which graph was prominently featured in the second assessment report?",
+    "found": true,
+    "answer": "Millennial Northern Hemisphere temperature reconstruction",
+    "cited": [
+     59,
+     60
+    ],
+    "retrieved": [
+     59,
+     60,
+     62,
+     65
+    ],
+    "generation_ms": 1681.661400012672,
+    "notes": []
+   },
+   {
+    "id": "5a6cee244eec6b001a80a6ec",
+    "kind": "unanswerable",
+    "question": "How else might a physician not take advantage of self-interest?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     43,
+     44,
+     28,
+     26
+    ],
+    "generation_ms": 1178.758000023663,
+    "notes": []
+   },
+   {
+    "id": "5a6cb66c4eec6b001a80a632",
+    "kind": "unanswerable",
+    "question": "What type of treatment are pharmacists not needed for?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     32,
+     44,
+     36,
+     31
+    ],
+    "generation_ms": 1132.241899962537,
+    "notes": []
+   },
+   {
+    "id": "5a6cb7ce4eec6b001a80a638",
+    "kind": "unanswerable",
+    "question": "Who is not required to oversee a Pharmacy Technician in the UK?",
+    "found": true,
+    "answer": "not working under the direct supervision of a pharmacist",
+    "cited": [
+     51
+    ],
+    "retrieved": [
+     51,
+     58,
+     25,
+     46
+    ],
+    "generation_ms": 1687.3221999267116,
+    "notes": []
+   },
+   {
+    "id": "5a3e2f07378766001a0024d0",
+    "kind": "unanswerable",
+    "question": "Who distributes money from the annual trust fund?",
+    "found": true,
+    "answer": "UNEP and WMO",
+    "cited": [
+     51
+    ],
+    "retrieved": [
+     51,
+     117,
+     87,
+     105
+    ],
+    "generation_ms": 1531.8608999950811,
+    "notes": []
+   },
+   {
+    "id": "5a3e3907378766001a002500",
+    "kind": "unanswerable",
+    "question": "Which reports follow a different procedure than the assessment reports?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     57,
+     56,
+     68,
+     71
+    ],
+    "generation_ms": 1209.3850000528619,
+    "notes": []
+   },
+   {
+    "id": "5a1c8ea7b4fb5d00187146d0",
+    "kind": "unanswerable",
+    "question": "Where else is there a smaller Filipino population that in Jacksonville?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     21,
+     0,
+     15,
+     101
+    ],
+    "generation_ms": 1272.2195000387728,
+    "notes": []
+   },
+   {
+    "id": "5a1c6968b4fb5d0018714619",
+    "kind": "unanswerable",
+    "question": "What I lent to the team of northern University students discover pottery?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     3,
+     88,
+     59,
+     60
+    ],
+    "generation_ms": 1167.0307000167668,
+    "notes": []
+   },
+   {
+    "id": "5a55114d134fea001a0e18c2",
+    "kind": "unanswerable",
+    "question": "What alternative to ARPANET was developed? ",
+    "found": true,
+    "answer": "Telenet",
+    "cited": [
+     90
+    ],
+    "retrieved": [
+     86,
+     73,
+     87,
+     90
+    ],
+    "generation_ms": 1472.4225999088958,
+    "notes": []
+   },
+   {
+    "id": "5a1c861fb4fb5d0018714658",
+    "kind": "unanswerable",
+    "question": "What architect was prominent in Jacksonville prior to the fire?",
+    "found": true,
+    "answer": "Henry John Klutho",
+    "cited": [
+     9,
+     10
+    ],
+    "retrieved": [
+     9,
+     10,
+     125,
+     16
+    ],
+    "generation_ms": 1688.0642999894917,
+    "notes": []
+   },
+   {
+    "id": "5a25d23bef59cd001a623ce6",
+    "kind": "unanswerable",
+    "question": "Because of integration what are growing beyond services of architects?",
+    "found": true,
+    "answer": "construction projects",
+    "cited": [
+     127,
+     126
+    ],
+    "retrieved": [
+     127,
+     126,
+     128,
+     132
+    ],
+    "generation_ms": 1499.0407000295818,
+    "notes": []
+   },
+   {
+    "id": "5a25bd5cef59cd001a623cc7",
+    "kind": "unanswerable",
+    "question": "How long does it take to build electrical facilities?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     124,
+     135,
+     125,
+     134
+    ],
+    "generation_ms": 1362.1821999549866,
+    "notes": []
+   },
+   {
+    "id": "56e19724cd28a01900c679f7",
+    "kind": "off_notes",
+    "question": "How many outputs are expected for each input in a function problem?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     57,
+     66,
+     70,
+     128
+    ],
+    "generation_ms": 1314.2540999688208,
+    "notes": []
+   },
+   {
+    "id": "57264845f1498d1400e8db0c",
+    "kind": "off_notes",
+    "question": "What did the Mongol army throw in their catapults?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     7,
+     5,
+     6,
+     2
+    ],
+    "generation_ms": 1210.4408000595868,
+    "notes": []
+   },
+   {
+    "id": "570d4c3bfed7b91900d45e34",
+    "kind": "off_notes",
+    "question": "What did colonial authorities  reduce because of the Ballarat revolt?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     31,
+     4,
+     6,
+     39
+    ],
+    "generation_ms": 1285.582200041972,
+    "notes": []
+   },
+   {
+    "id": "5705fc3a52bb89140068976e",
+    "kind": "off_notes",
+    "question": "What is the high end of the temperature range in winter?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     66,
+     18,
+     60,
+     8
+    ],
+    "generation_ms": 1311.1551000038162,
+    "notes": []
+   },
+   {
+    "id": "57340d124776f419006617c0",
+    "kind": "off_notes",
+    "question": "What made Ohio Country vulnerable?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     20,
+     88,
+     51,
+     93
+    ],
+    "generation_ms": 1152.7771999826655,
+    "notes": []
+   },
+   {
+    "id": "56e1c4fce3433e1400423151",
+    "kind": "off_notes",
+    "question": "What is the expression used to represent a complexity class of counting problems?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     68,
+     47,
+     67,
+     128
+    ],
+    "generation_ms": 1236.4180999575183,
+    "notes": []
+   },
+   {
+    "id": "570d26efb3d812140066d491",
+    "kind": "off_notes",
+    "question": "How many representatives does each electorate have?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     50,
+     49,
+     43,
+     121
+    ],
+    "generation_ms": 1340.3894000221044,
+    "notes": []
+   },
+   {
+    "id": "573407d7d058e614000b6815",
+    "kind": "off_notes",
+    "question": "What British General negotiated at Montreal?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     98,
+     102,
+     105,
+     48
+    ],
+    "generation_ms": 1349.5781000237912,
+    "notes": []
+   },
+   {
+    "id": "572699db5951b619008f779a",
+    "kind": "off_notes",
+    "question": "What issues do member states say the Court of Justice does not have the final say on?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     70,
+     56,
+     48,
+     58
+    ],
+    "generation_ms": 1174.1249000187963,
+    "notes": []
+   },
+   {
+    "id": "56e1f10ee3433e1400423226",
+    "kind": "off_notes",
+    "question": "What is unknown about the complexity classes between L and P that further prevents determining the value relationship between L and P?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     132,
+     102,
+     80,
+     68
+    ],
+    "generation_ms": 1304.6727000037208,
+    "notes": []
+   },
+   {
+    "id": "5733faaf4776f41900661631",
+    "kind": "off_notes",
+    "question": "What proposed attacks did Shirley plan?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     109,
+     76,
+     104,
+     129
+    ],
+    "generation_ms": 1266.7007999261841,
+    "notes": []
+   },
+   {
+    "id": "570d4a6bfed7b91900d45e16",
+    "kind": "off_notes",
+    "question": "Where was the location of the colonial government that administered the new colony?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     1,
+     14,
+     5,
+     2
+    ],
+    "generation_ms": 1187.270599999465,
+    "notes": []
+   },
+   {
+    "id": "56e17e6ee3433e1400422f81",
+    "kind": "off_notes",
+    "question": "What does computational complexity theory most specifically seek to answer? ",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     126,
+     129,
+     74,
+     125
+    ],
+    "generation_ms": 1059.5906999660656,
+    "notes": []
+   },
+   {
+    "id": "5705f7c875f01819005e77de",
+    "kind": "off_notes",
+    "question": "Southern Californian communities are well known to be large, spread - out, and what other characteristic?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     1,
+     6,
+     68,
+     0
+    ],
+    "generation_ms": 1243.2367000728846,
+    "notes": []
+   },
+   {
+    "id": "5726542ff1498d1400e8dc2b",
+    "kind": "off_notes",
+    "question": "How many people would die of plague in largely populated cities?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     19,
+     18,
+     21,
+     3
+    ],
+    "generation_ms": 1255.3907999536023,
+    "notes": []
+   },
+   {
+    "id": "5733fe73d058e614000b673f",
+    "kind": "off_notes",
+    "question": "Who ordered Loudoun to attack Louisbourg?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     4,
+     48,
+     70,
+     105
+    ],
+    "generation_ms": 1228.9843999315053,
+    "notes": []
+   },
+   {
+    "id": "5726bc1add62a815002e8ea6",
+    "kind": "off_notes",
+    "question": "Which articles of the Free Movement of Workers Regulation set out the primary provisions on equal treatment of workers?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     132,
+     138,
+     10,
+     6
+    ],
+    "generation_ms": 1109.1997999465093,
+    "notes": []
+   },
+   {
+    "id": "570d529fb3d812140066d6be",
+    "kind": "off_notes",
+    "question": "Where do other tourist events happen in Victoria outside of Melbourne?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     13,
+     47,
+     7,
+     9
+    ],
+    "generation_ms": 1208.1170999445021,
+    "notes": []
+   },
+   {
+    "id": "56e1e9dfe3433e14004231fd",
+    "kind": "off_notes",
+    "question": "What class is most commonly not ascribed to the graph isomorphism problem in spite of definitive determination?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     60,
+     70,
+     65,
+     62
+    ],
+    "generation_ms": 1294.7310000890866,
+    "notes": []
+   },
+   {
+    "id": "57269aa65951b619008f77ad",
+    "kind": "off_notes",
+    "question": "Which actions by EU institutions can be subject to judicial review?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     130,
+     57,
+     62,
+     70
+    ],
+    "generation_ms": 1311.2647000234574,
+    "notes": []
+   },
+   {
+    "id": "5726516a708984140094c225",
+    "kind": "off_notes",
+    "question": "How much do estimations of the population during the plague vary?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     21,
+     0,
+     8,
+     12
+    ],
+    "generation_ms": 1302.0163999171928,
+    "notes": []
+   },
+   {
+    "id": "57268f2bf1498d1400e8e3c7",
+    "kind": "off_notes",
+    "question": "What treaty took the place of constitutional treaty? ",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     48,
+     8,
+     5,
+     113
+    ],
+    "generation_ms": 1104.8540000338107,
+    "notes": []
+   },
+   {
+    "id": "56e1c0f6cd28a01900c67b2c",
+    "kind": "off_notes",
+    "question": "What has complicated definitions that prevent classification into a framework?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     130,
+     49,
+     122,
+     121
+    ],
+    "generation_ms": 1542.035000049509,
+    "notes": []
+   },
+   {
+    "id": "5726a3c6f1498d1400e8e5ae",
+    "kind": "off_notes",
+    "question": "The Social Chapter is a chapter of what treaty?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     48,
+     52,
+     132,
+     50
+    ],
+    "generation_ms": 1259.4826000276953,
+    "notes": []
+   },
+   {
+    "id": "570d4606b3d812140066d619",
+    "kind": "off_notes",
+    "question": "What state in Australia is the center of dairy farming?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     0,
+     1,
+     16,
+     8
+    ],
+    "generation_ms": 1419.5634999778122,
+    "notes": []
+   },
+   {
+    "id": "5733faaf4776f41900661630",
+    "kind": "off_notes",
+    "question": "In what meeting did Shirley lay out plans for 1756?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     50,
+     6,
+     13,
+     132
+    ],
+    "generation_ms": 1396.5075999731198,
+    "notes": []
+   },
+   {
+    "id": "57340549d058e614000b67de",
+    "kind": "off_notes",
+    "question": "How successful was the French revised efforts?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     68,
+     5,
+     4,
+     62
+    ],
+    "generation_ms": 1296.095099998638,
+    "notes": []
+   },
+   {
+    "id": "570d28bdb3d812140066d4a3",
+    "kind": "off_notes",
+    "question": "What political party is strongest in Melbourne's working class suburbs?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     12,
+     13,
+     14,
+     11
+    ],
+    "generation_ms": 1411.2718999385834,
+    "notes": []
+   },
+   {
+    "id": "5705f36452bb89140068971b",
+    "kind": "off_notes",
+    "question": "Which mountain range influenced the split of the regions?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     66,
+     17,
+     135,
+     5
+    ],
+    "generation_ms": 1357.248599990271,
+    "notes": []
+   },
+   {
+    "id": "56e1bd4acd28a01900c67afc",
+    "kind": "off_notes",
+    "question": "What expression is generally used to convey upper or lower bounds?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     47,
+     81,
+     93,
+     59
+    ],
+    "generation_ms": 1202.5771000189707,
+    "notes": []
+   },
+   {
+    "id": "56e1a38de3433e140042305d",
+    "kind": "off_notes",
+    "question": "What is one variable on which the running time may be contingent?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     87,
+     132,
+     71,
+     25
+    ],
+    "generation_ms": 1253.3835999201983,
+    "notes": []
+   },
+   {
+    "id": "572654e2708984140094c2b7",
+    "kind": "off_notes",
+    "question": "When did the plague return to Europe?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     8,
+     116,
+     6,
+     107
+    ],
+    "generation_ms": 1258.9033000404015,
+    "notes": []
+   },
+   {
+    "id": "5705eb3375f01819005e7764",
+    "kind": "off_notes",
+    "question": "What is the name given to the district that is associated with the motion picture industry?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     130,
+     131,
+     3,
+     46
+    ],
+    "generation_ms": 1237.3685999773443,
+    "notes": []
+   },
+   {
+    "id": "56e1b355e3433e14004230b0",
+    "kind": "off_notes",
+    "question": "What type of Turing machine can be characterized by checking multiple possibilities at the same time?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     75,
+     74,
+     76,
+     85
+    ],
+    "generation_ms": 1282.0794000290334,
+    "notes": []
+   },
+   {
+    "id": "5726c002708984140094d074",
+    "kind": "off_notes",
+    "question": "In Gebhard v Consiglio...Milano, the requirements to be registered in Milan before being able to practice law would be allowed under what conditions?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     43,
+     130,
+     42,
+     25
+    ],
+    "generation_ms": 1412.0158000150695,
+    "notes": []
+   },
+   {
+    "id": "570d2d68fed7b91900d45cbb",
+    "kind": "off_notes",
+    "question": "How much Victorian farmland is farmed in grains?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     21,
+     2,
+     12,
+     6
+    ],
+    "generation_ms": 1423.6328999977559,
+    "notes": []
+   },
+   {
+    "id": "572658435951b619008f7026",
+    "kind": "off_notes",
+    "question": "What is the main judicial body of the EU?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     48,
+     93,
+     4,
+     25
+    ],
+    "generation_ms": 1305.9026000555605,
+    "notes": []
+   },
+   {
+    "id": "570d4329fed7b91900d45ddb",
+    "kind": "off_notes",
+    "question": "How much gold did Victoria produce in the years of 1851-1860?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     2,
+     63,
+     67,
+     66
+    ],
+    "generation_ms": 1297.4081999855116,
+    "notes": []
+   },
+   {
+    "id": "57060a1175f01819005e78d6",
+    "kind": "off_notes",
+    "question": "What industry has managed to survive major military spending cutbacks?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     2,
+     11,
+     121,
+     12
+    ],
+    "generation_ms": 1230.6207999354228,
+    "notes": []
+   },
+   {
+    "id": "5726965ef1498d1400e8e487",
+    "kind": "off_notes",
+    "question": "How long is one term for an elected president of the CJEU?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     1,
+     49,
+     3,
+     13
+    ],
+    "generation_ms": 1158.6705000372604,
+    "notes": []
+   },
+   {
+    "id": "56e190bce3433e1400422fcc",
+    "kind": "off_notes",
+    "question": "What answer denotes that an algorithm has accepted an input string?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     93,
+     101,
+     103,
+     84
+    ],
+    "generation_ms": 1258.3949000108987,
+    "notes": []
+   },
+   {
+    "id": "570607f575f01819005e78b8",
+    "kind": "off_notes",
+    "question": "Other than San Bernardino, which other developed southern Californian city is not in close proximity to the coast?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     19,
+     8,
+     0,
+     12
+    ],
+    "generation_ms": 1198.775599943474,
+    "notes": []
+   },
+   {
+    "id": "57264e2f708984140094c1e1",
+    "kind": "off_notes",
+    "question": "When did the Plos Pathogens paper come out?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     62,
+     51,
+     59,
+     114
+    ],
+    "generation_ms": 1126.373799983412,
+    "notes": []
+   },
+   {
+    "id": "56e1b754cd28a01900c67ac0",
+    "kind": "off_notes",
+    "question": "Decision tree is an example of what type of measure?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     66,
+     65,
+     47,
+     84
+    ],
+    "generation_ms": 1196.5439000632614,
+    "notes": []
+   },
+   {
+    "id": "57264845f1498d1400e8db0d",
+    "kind": "off_notes",
+    "question": "Where did the genoese traders bring the plague?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     6,
+     62,
+     8,
+     5
+    ],
+    "generation_ms": 1172.3137999651954,
+    "notes": []
+   },
+   {
+    "id": "573408ef4776f41900661758",
+    "kind": "off_notes",
+    "question": "When was the European portion of the Seven Years War complete?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     5,
+     98,
+     55,
+     56
+    ],
+    "generation_ms": 1151.0099000297487,
+    "notes": []
+   },
+   {
+    "id": "5733d3cb4776f419006612ed",
+    "kind": "off_notes",
+    "question": "What are other alternative names for French and Indian War?",
+    "found": true,
+    "answer": "Jaxsons",
+    "cited": [
+     3
+    ],
+    "retrieved": [
+     47,
+     5,
+     3,
+     55
+    ],
+    "generation_ms": 1667.60719998274,
+    "notes": []
+   },
+   {
+    "id": "5726a5525951b619008f78e1",
+    "kind": "off_notes",
+    "question": "What did the Works Council Directive require?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     110,
+     57,
+     6,
+     101
+    ],
+    "generation_ms": 1298.8070000428706,
+    "notes": []
+   },
+   {
+    "id": "57060a6e52bb8914006897f9",
+    "kind": "off_notes",
+    "question": "What does CBD stand for?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     101,
+     102,
+     110,
+     100
+    ],
+    "generation_ms": 1213.4101000847295,
+    "notes": []
+   },
+   {
+    "id": "5733f309d058e614000b6648",
+    "kind": "off_notes",
+    "question": "Upon learning of a French scounting party in the area, what did Washington do?",
+    "found": false,
+    "answer": "",
+    "cited": [],
+    "retrieved": [
+     3,
+     1,
+     5,
+     62
+    ],
+    "generation_ms": 1195.3018999192864,
+    "notes": []
+   }
+  ],
+  "k": 4,
+  "model": "qwen2.5:3b"
+ }
+}

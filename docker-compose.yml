@@ -1,4 +1,4 @@
-# docker compose up -d && docker compose exec ollama ollama pull qwen2.5:3b
+# docker compose up -d && docker compose exec ollama ollama pull qwen2.5:3b && docker compose exec ollama ollama pull nomic-embed-text
 # API docs: http://127.0.0.1:8000/docs
 services:
   ollama:

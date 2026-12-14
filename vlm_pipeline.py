@@ -33,7 +33,9 @@ logger = logging.getLogger(__name__)
 DEFAULT_MODEL_ID = os.environ.get("MEMOFORGE_MODEL", "qwen2.5:3b")
 VISION_MODEL_ID = os.environ.get("MEMOFORGE_VISION_MODEL", "qwen3-vl:2b")
 VISION_NUM_PREDICT = 4096  # thinking-style VLMs reason before answering; give image chunks more room
-OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+# 127.0.0.1, not "localhost": on Windows "localhost" tries IPv6 (::1) first, Ollama listens on IPv4 only, and the
+# refused IPv6 connection costs ~2 s before the fallback. That was ~2 s added to every model call.
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
 REQUEST_TIMEOUT_S = float(os.environ.get("MEMOFORGE_TIMEOUT_S", "120"))
 
 # ── Exceptions ────────────────────────────────────────────────────────────────

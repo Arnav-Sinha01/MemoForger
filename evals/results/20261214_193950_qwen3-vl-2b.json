@@ -1,0 +1,800 @@
+{
+  "model": "qwen3-vl:2b",
+  "run_at_utc": "20261214_193950",
+  "config": {
+    "model": "qwen3-vl:2b",
+    "max_cards": 5,
+    "summary_sentences": 3,
+    "temperature": 0.2,
+    "limit": null
+  },
+  "aggregate": {
+    "passages": 20,
+    "success_rate": 0.45,
+    "json_first_try_rate": 0.35,
+    "fallback_rate": 0.0,
+    "mean_attempts": 2.25,
+    "cards_total": 41,
+    "cards_per_passage": 2.05,
+    "grounded_card_rate": 1.0,
+    "duplicate_card_rate": 0.0,
+    "summary_support_mean": 0.733288888888889,
+    "latency_p50_s": 31.5055,
+    "latency_p95_s": 33.442
+  },
+  "rows": [
+    {
+      "id": "cs-tcp",
+      "subject": "Computer networks",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 36.724
+    },
+    {
+      "id": "cs-hash",
+      "subject": "Data structures",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 31.416
+    },
+    {
+      "id": "cs-os-deadlock",
+      "subject": "Operating systems",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 31.577
+    },
+    {
+      "id": "cs-sql-index",
+      "subject": "Databases",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 31.94
+    },
+    {
+      "id": "cs-big-o",
+      "subject": "Algorithms",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 32.207
+    },
+    {
+      "id": "ml-overfit",
+      "subject": "Machine learning",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 32.234
+    },
+    {
+      "id": "ml-precision",
+      "subject": "Machine learning",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 32.347
+    },
+    {
+      "id": "ml-transformer",
+      "subject": "Deep learning",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 32.298
+    },
+    {
+      "id": "ml-rag",
+      "subject": "Applied AI",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 32.655
+    },
+    {
+      "id": "bio-cell",
+      "subject": "Biology",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the primary location of aerobic respiration in eukaryotic cells?",
+          "answer": "Mitochondrion",
+          "difficulty": "medium",
+          "tags": [
+            "aerobic respiration",
+            "mitochondrion",
+            "eukaryotic cells"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Where does glycolysis occur in eukaryotic cells?",
+          "answer": "Cytoplasm",
+          "difficulty": "easy",
+          "tags": [
+            "glycolysis",
+            "cytoplasm",
+            "eukaryotic cells"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the main purpose of the Krebs cycle in the mitochondrion?",
+          "answer": "Releases carbon dioxide and loads electron carriers like NADH",
+          "difficulty": "medium",
+          "tags": [
+            "krebs cycle",
+            "mitochondrion",
+            "electron carriers"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the role of oxygen in the electron transport chain?",
+          "answer": "Final electron acceptor to form water",
+          "difficulty": "easy",
+          "tags": [
+            "electron transport chain",
+            "oxygen",
+            "water formation"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does fermentation differ from aerobic respiration in terms of ATP yield?",
+          "answer": "Fermentation regenerates NAD+ but produces far less ATP",
+          "difficulty": "medium",
+          "tags": [
+            "fermentation",
+            "atp yield",
+            "nad regeneration"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Aerobic respiration occurs primarily in mitochondria, with glycolysis in the cytoplasm breaking down glucose to pyruvate. The Krebs cycle and electron transport chain in the mitochondrion generate energy carriers like NADH and FADH2, which drive ATP synthesis. Oxygen is essential for the electron transport chain to function, while fermentation provides an alternative pathway that regenerates NAD+ but yields minimal ATP.",
+      "summary_support": 0.6429,
+      "latency_s": 7.681
+    },
+    {
+      "id": "bio-dna",
+      "subject": "Biology",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the semi-conservative nature of DNA replication?",
+          "answer": "Each new double helix contains one original strand and one newly built strand.",
+          "difficulty": "easy",
+          "tags": [
+            "semi-conservative replication",
+            "dna replication"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which enzyme unwinds the DNA helix at the replication fork?",
+          "answer": "Helicase",
+          "difficulty": "easy",
+          "tags": [
+            "dna replication",
+            "enzyme functions"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What role do single-strand binding proteins play in DNA replication?",
+          "answer": "They keep the separated strands apart.",
+          "difficulty": "easy",
+          "tags": [
+            "dna replication",
+            "enzyme functions"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does DNA polymerase synthesize new strands?",
+          "answer": "It can only add nucleotides to an existing 3' end, requiring a primer.",
+          "difficulty": "medium",
+          "tags": [
+            "dna polymerase",
+            "replication process"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why is the lagging strand synthesized in short fragments?",
+          "answer": "Because DNA polymerase can only add nucleotides to a 3' end, so it must start from an RNA primer.",
+          "difficulty": "medium",
+          "tags": [
+            "dna replication",
+            "leading vs lagging strand"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "DNA replication is semi-conservative, with each new double helix containing one original strand. Helicase unwinds DNA at the replication fork, and single-strand binding proteins hold the strands apart. DNA polymerase requires a primer to add nucleotides to a 3' end, leading to continuous synthesis of the leading strand and discontinuous synthesis of Okazaki fragments on the lagging strand.",
+      "summary_support": 0.8293,
+      "latency_s": 9.174
+    },
+    {
+      "id": "phy-newton",
+      "subject": "Physics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the term for the tendency of an object to resist changes in its motion?",
+          "answer": "Inertia",
+          "difficulty": "easy",
+          "tags": [
+            "newtons laws",
+            "inertia"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "According to Newton's second law, what is the relationship between net force, mass, and acceleration?",
+          "answer": "Net force equals mass times acceleration (F = ma)",
+          "difficulty": "easy",
+          "tags": [
+            "newtons laws",
+            "second law"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does Newton's third law state about forces?",
+          "answer": "Forces always occur in equal and opposite pairs acting on different objects.",
+          "difficulty": "easy",
+          "tags": [
+            "newtons laws",
+            "third law"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does friction depend on the normal force and the coefficient of friction?",
+          "answer": "Friction depends on the normal force and the coefficient of friction (F_friction = μ * F_normal).",
+          "difficulty": "easy",
+          "tags": [
+            "friction",
+            "newtons laws"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the relationship between weight and mass?",
+          "answer": "Weight is the gravitational force on a mass, equal to mass times gravitational field strength (W = m * g).",
+          "difficulty": "easy",
+          "tags": [
+            "weight",
+            "newtons laws"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Newton's first law defines inertia, the resistance to motion change. The second law quantifies force as mass times acceleration. The third law describes action-reaction force pairs.",
+      "summary_support": 0.6818,
+      "latency_s": 8.451
+    },
+    {
+      "id": "phy-circuits",
+      "subject": "Physics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is Ohm's law?",
+          "answer": "The current through a conductor is proportional to the voltage across it, so voltage equals current times resistance (V = I * R).",
+          "difficulty": "easy",
+          "tags": [
+            "ohms law",
+            "voltage",
+            "current",
+            "resistance"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does total resistance behave in a series circuit?",
+          "answer": "The total resistance is the sum of the individual resistances (R_total = R1 + R2 + ... + Rn).",
+          "difficulty": "easy",
+          "tags": [
+            "series circuit",
+            "resistance",
+            "total resistance"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What happens to total resistance in a parallel circuit when a branch is added?",
+          "answer": "Adding a branch lowers the total resistance (1/R_total = 1/R1 + 1/R2 + ... + 1/Rn).",
+          "difficulty": "easy",
+          "tags": [
+            "parallel circuit",
+            "resistance",
+            "branch addition"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is electrical power calculated?",
+          "answer": "Power equals voltage times current (P = V * I), or equivalently current squared times resistance (P = I² * R).",
+          "difficulty": "easy",
+          "tags": [
+            "electrical power",
+            "voltage",
+            "current",
+            "resistance"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does Kirchhoff's current law state?",
+          "answer": "The current entering a junction equals the current leaving it (sum of currents entering = sum of currents leaving).",
+          "difficulty": "easy",
+          "tags": [
+            "kirchhoffs current law",
+            "junction",
+            "current conservation"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Ohm's law defines the relationship between voltage, current, and resistance. Series circuits have total resistance equal to the sum of individual resistances, while parallel circuits have total resistance less than the smallest individual resistance. Kirchhoff's laws establish fundamental principles for current and voltage conservation in electrical circuits.",
+      "summary_support": 0.7143,
+      "latency_s": 8.051
+    },
+    {
+      "id": "chem-bonds",
+      "subject": "Chemistry",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the primary reason atoms form chemical bonds?",
+          "answer": "To reach more stable electron arrangements.",
+          "difficulty": "easy",
+          "tags": [
+            "chemical bonds",
+            "electron arrangements"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Describe an ionic bond using sodium chloride as an example.",
+          "answer": "One atom transfers electrons to another, producing oppositely charged ions held together by electrostatic attraction.",
+          "difficulty": "easy",
+          "tags": [
+            "ionic bond",
+            "sodium chloride"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do covalent bonds differ from ionic bonds in terms of electron behavior?",
+          "answer": "Covalent bonds involve sharing pairs of electrons, while ionic bonds involve transferring electrons to form ions.",
+          "difficulty": "easy",
+          "tags": [
+            "covalent bond",
+            "ionic bond"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the key feature of metallic bonding that explains electrical conductivity?",
+          "answer": "Positive ions are surrounded by a sea of delocalized electrons that can move freely to conduct electricity.",
+          "difficulty": "easy",
+          "tags": [
+            "metallic bonding",
+            "conductivity"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why do hydrogen bonds contribute to water's high boiling point?",
+          "answer": "Hydrogen bonds are weaker attractions between molecules, but they significantly increase the boiling point of water due to their strength in hydrogen bonding.",
+          "difficulty": "easy",
+          "tags": [
+            "hydrogen bonds",
+            "water properties"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Chemical bonds form to achieve stable electron arrangements. Ionic bonds involve electron transfer creating oppositely charged ions held by electrostatic forces. Covalent bonds involve electron sharing, which can be unequal in polar covalent bonds.",
+      "summary_support": 0.8214,
+      "latency_s": 8.323
+    },
+    {
+      "id": "econ-supply",
+      "subject": "Economics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the equilibrium price in a competitive market?",
+          "answer": "The price where quantity demanded equals quantity supplied.",
+          "difficulty": "easy",
+          "tags": [
+            "equilibrium price",
+            "competitive market"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does the demand curve slope according to the law of demand?",
+          "answer": "Downward, meaning buyers purchase less as price rises.",
+          "difficulty": "easy",
+          "tags": [
+            "law of demand",
+            "demand curve"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why does the supply curve usually slope upward?",
+          "answer": "Because higher prices make production more profitable.",
+          "difficulty": "easy",
+          "tags": [
+            "supply curve",
+            "profitability"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What happens to the equilibrium price and quantity when demand shifts to the right?",
+          "answer": "Equilibrium price rises and quantity increases.",
+          "difficulty": "medium",
+          "tags": [
+            "demand shift",
+            "equilibrium change"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the effect of a price ceiling set below equilibrium?",
+          "answer": "It creates a shortage because quantity demanded exceeds quantity supplied.",
+          "difficulty": "easy",
+          "tags": [
+            "price ceiling",
+            "rent control",
+            "shortage"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "The equilibrium price occurs where demand equals supply. A price ceiling below equilibrium causes shortages due to excess demand. A price floor above equilibrium creates surpluses due to excess supply.",
+      "summary_support": 0.7083,
+      "latency_s": 7.792
+    },
+    {
+      "id": "econ-inflation",
+      "subject": "Economics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "What is inflation defined as according to the text?",
+          "answer": "A sustained rise in the general price level that reduces the purchasing power of money.",
+          "difficulty": "easy",
+          "tags": [
+            "inflation",
+            "consumer price index",
+            "purchasing power"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is inflation commonly measured?",
+          "answer": "With a consumer price index that tracks the cost of a fixed basket of goods over time.",
+          "difficulty": "easy",
+          "tags": [
+            "consumer price index",
+            "cpi",
+            "fixed basket"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What causes demand-pull inflation?",
+          "answer": "When total demand grows faster than the economy can produce.",
+          "difficulty": "easy",
+          "tags": [
+            "demand-pull inflation",
+            "excess demand",
+            "economic growth"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the primary cause of cost-push inflation?",
+          "answer": "Rising input costs such as energy or wages.",
+          "difficulty": "easy",
+          "tags": [
+            "cost-push inflation",
+            "input costs",
+            "energy",
+            "wages"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do central banks typically combat high inflation?",
+          "answer": "By raising interest rates, which makes borrowing more expensive and slows spending.",
+          "difficulty": "easy",
+          "tags": [
+            "central banks",
+            "interest rates",
+            "borrowing",
+            "spending"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Inflation is a sustained price increase reducing purchasing power. It is measured by the CPI tracking fixed goods. Central banks combat high inflation through interest rate hikes.",
+      "summary_support": 0.6667,
+      "latency_s": 31.434
+    },
+    {
+      "id": "hist-industrial",
+      "subject": "History",
+      "succeeded": true,
+      "error": null,
+      "attempts": 2,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "When did the Industrial Revolution begin in Britain?",
+          "answer": "Late eighteenth century",
+          "difficulty": "easy",
+          "tags": [
+            "industrial revolution",
+            "britain",
+            "late eighteenth century"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What was a key change in textile production during the Industrial Revolution?",
+          "answer": "Mechanised spinning and weaving moved textile production from homes into factories",
+          "difficulty": "easy",
+          "tags": [
+            "textile industry",
+            "factory production",
+            "mechanization"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What was James Watt's contribution to the Industrial Revolution?",
+          "answer": "He improved the steam engine, patented in 1769, making steam power more efficient",
+          "difficulty": "easy",
+          "tags": [
+            "james watt",
+            "steam engine",
+            "patented 1769"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What advantages did Britain have that helped the Industrial Revolution?",
+          "answer": "Large coal and iron deposits, capital from trade, growing population, and a network of canals",
+          "difficulty": "easy",
+          "tags": [
+            "britain",
+            "coal deposits",
+            "iron deposits",
+            "trade capital"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Where did industrialisation spread after the Industrial Revolution began in Britain?",
+          "answer": "To Belgium, Germany, the United States, and Japan",
+          "difficulty": "easy",
+          "tags": [
+            "spread of industrialisation",
+            "belgium",
+            "germany",
+            "united states",
+            "japan"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "The Industrial Revolution began in Britain in the late eighteenth century, transforming textile production from home-based to factory systems. Key innovations like James Watt's improved steam engine (patented 1769) enabled efficient steam power for machinery and transportation. Britain's advantages—coal, iron, trade capital, and canals—facilitated rapid industrial growth.",
+      "summary_support": 0.7073,
+      "latency_s": 20.27
+    },
+    {
+      "id": "geo-monsoon",
+      "subject": "Geography",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What causes the Indian summer monsoon to bring most of India's annual rainfall between June and September?",
+          "answer": "The Indian summer monsoon is caused by the seasonal reversal of winds that brings most of India's annual rainfall between June and September. This occurs because the land heats faster than the surrounding ocean, creating low pressure over the subcontinent that draws in moist south-westerly winds from the Indian Ocean.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "indian summer monsoon",
+            "western ghats",
+            "himalayas",
+            "deccan plateau",
+            "rain shadow",
+            "agriculture",
+            "water supply"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 1,
+      "n_grounded": 1,
+      "duplicates": 0,
+      "summary": ", , , , { \"question\": \"How does the timing and strength of the monsoon affect the wider economy?\", \"answer\": \"The timing and strength of the monsoon strongly affect agriculture, water supply and the wider economy.\", \"difficulty\": \"easy\", \"tags\": [\"monsoon\", \"Indian summer monsoon\", \"Western Ghats\", \"Himalayas\", \"Deccan",
+      "summary_support": 0.8276,
+      "latency_s": 10.822
+    },
+    {
+      "id": "cs-git",
+      "subject": "Software engineering",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 32.529
+    },
+    {
+      "id": "cs-http",
+      "subject": "Web development",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 33.442
+    }
+  ]
+}

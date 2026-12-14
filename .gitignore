@@ -32,3 +32,6 @@ tmp_export_validation/
 evals/results/*.tmp
 coverage.xml
 .coverage
+
+# Downloaded eval datasets and dev-only runs (never committed)
+.cache/

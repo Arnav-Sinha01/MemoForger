@@ -66,9 +66,10 @@ from urllib import request as urllib_request
 import customtkinter as ctk
 
 try:
-    from vlm_pipeline import DEFAULT_MODEL_ID
+    from vlm_pipeline import DEFAULT_MODEL_ID, OLLAMA_BASE_URL
 except ImportError:  # UI module running standalone
     DEFAULT_MODEL_ID = "qwen2.5:3b"
+    OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
 
 try:
     from tkinterdnd2 import DND_FILES, TkinterDnD
@@ -1233,7 +1234,7 @@ class ConfigPanel(ctk.CTkFrame):
     def _fetch_ollama_models(self) -> list[str]:
         """Return locally installed Ollama model names."""
         try:
-            with urllib_request.urlopen("http://localhost:11434/api/tags", timeout=2.0) as response:
+            with urllib_request.urlopen(f"{OLLAMA_BASE_URL}/api/tags", timeout=2.0) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             models = [m.get("name", "").strip() for m in payload.get("models", [])]
             return sorted({m for m in models if m})
