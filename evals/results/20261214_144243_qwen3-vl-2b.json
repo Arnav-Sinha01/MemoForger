@@ -1,0 +1,920 @@
+{
+  "model": "qwen3-vl:2b",
+  "run_at_utc": "20261214_144243",
+  "config": {
+    "model": "qwen3-vl:2b",
+    "max_cards": 5,
+    "summary_sentences": 3,
+    "temperature": 0.2,
+    "limit": null
+  },
+  "aggregate": {
+    "passages": 20,
+    "success_rate": 0.6,
+    "json_first_try_rate": 0.3,
+    "fallback_rate": 0.0,
+    "mean_attempts": 2.15,
+    "cards_total": 50,
+    "cards_per_passage": 2.5,
+    "grounded_card_rate": 0.92,
+    "duplicate_card_rate": 0.0,
+    "summary_support_mean": 0.6259833333333334,
+    "latency_p50_s": 27.178,
+    "latency_p95_s": 37.788
+  },
+  "rows": [
+    {
+      "id": "cs-tcp",
+      "subject": "Computer networks",
+      "succeeded": true,
+      "error": null,
+      "attempts": 2,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "What is the purpose of the three-way handshake in TCP?",
+          "answer": "To establish a connection between client and server before data transfer begins.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "three-way handshake",
+            "connection-oriented"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does TCP handle lost segments?",
+          "answer": "TCP retransmits lost segments after a timeout or after three duplicate acknowledgements, triggering fast retransmit.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "retransmission",
+            "fast retransmit"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the role of sequence numbers in TCP?",
+          "answer": "TCP assigns sequence numbers to every byte, allowing the receiver to reorder segments and detect gaps.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "sequence numbers",
+            "reordering"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does TCP manage flow control?",
+          "answer": "TCP uses a sliding receive window to control the rate at which data is sent, preventing a fast sender from overwhelming a slow receiver.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "flow control",
+            "sliding receive window"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the main difference between TCP and UDP in terms of retransmission?",
+          "answer": "TCP retransmits lost segments after timeout or duplicate acknowledgements, while UDP sends independent datagrams without retransmission.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "udp",
+            "retransmission",
+            "datagrams"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "TCP uses a three-way handshake to establish connections, sequence numbers for reordering and error detection, and congestion control mechanisms. UDP, in contrast, sends datagrams without handshakes or retransmissions, making it suitable for real-time applications like voice and games. TCP's connection-oriented nature and congestion control mechanisms ensure reliable data transfer, while UDP's simplicity supports real-time communication.",
+      "summary_support": 0.5833,
+      "latency_s": 30.291
+    },
+    {
+      "id": "cs-hash",
+      "subject": "Data structures",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.708
+    },
+    {
+      "id": "cs-os-deadlock",
+      "subject": "Operating systems",
+      "succeeded": true,
+      "error": null,
+      "attempts": 2,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "What are the four conditions that must hold simultaneously for a deadlock to occur?",
+          "answer": "Mutual exclusion, hold and wait, no preemption, and circular wait",
+          "difficulty": "easy",
+          "tags": [
+            "deadlock",
+            "prevention",
+            "wait-for graph"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does preventing one of the four deadlock conditions prevent deadlock?",
+          "answer": "By preventing any one of the four conditions, deadlock is avoided",
+          "difficulty": "easy",
+          "tags": [
+            "deadlock",
+            "prevention",
+            "wait-for graph"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the primary mechanism used by the banker's algorithm to avoid deadlock?",
+          "answer": "Granting a request only if the system remains in a safe state",
+          "difficulty": "easy",
+          "tags": [
+            "deadlock",
+            "prevention",
+            "bankers algorithm"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do detection-based systems handle deadlocks?",
+          "answer": "They find cycles in a wait-for graph and recover by terminating or rolling back processes",
+          "difficulty": "easy",
+          "tags": [
+            "deadlock",
+            "prevention",
+            "wait-for graph"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the role of the circular wait condition in deadlock?",
+          "answer": "It describes the situation where processes wait for resources held by other processes in the set",
+          "difficulty": "easy",
+          "tags": [
+            "deadlock",
+            "prevention",
+            "wait-for graph"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Deadlocks occur when processes wait for resources held by others, requiring four conditions to be met. Prevention involves avoiding one condition, such as ordering locks to eliminate circular wait. The banker's algorithm uses a safe state check to avoid deadlock, while detection-based systems find cycles in the wait-for graph and recover by terminating processes.",
+      "summary_support": 0.725,
+      "latency_s": 24.065
+    },
+    {
+      "id": "cs-sql-index",
+      "subject": "Databases",
+      "succeeded": true,
+      "error": null,
+      "attempts": 2,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "What is a database index?",
+          "answer": "A separate data structure that speeds up lookups on one or more columns.",
+          "difficulty": "easy",
+          "tags": [
+            "database",
+            "index",
+            "b-tree",
+            "query planner"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do B-tree indexes function?",
+          "answer": "They keep keys sorted and balanced so a search, range scan or insert touches only a logarithmic number of pages.",
+          "difficulty": "easy",
+          "tags": [
+            "database",
+            "index",
+            "b-tree",
+            "query planner"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the main drawback of using an index?",
+          "answer": "Indexes take disk space and every insert, update, and delete must also update each index.",
+          "difficulty": "easy",
+          "tags": [
+            "database",
+            "index",
+            "b-tree",
+            "query planner"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why are composite indexes limited in use?",
+          "answer": "A composite index on columns (a, b) can serve queries that filter on a alone or on a and b, but usually not on b alone.",
+          "difficulty": "easy",
+          "tags": [
+            "database",
+            "index",
+            "b-tree",
+            "query planner"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does the query planner decide if an index is worth using?",
+          "answer": "The query planner estimates how many rows a condition will match to determine if an index is worth using.",
+          "difficulty": "easy",
+          "tags": [
+            "database",
+            "index",
+            "b-tree",
+            "query planner"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Database indexes speed up data retrieval by providing efficient access paths. B-tree indexes maintain sorted keys to minimize disk accesses during searches. Indexes require disk space and update with every table modification.",
+      "summary_support": 0.5926,
+      "latency_s": 22.626
+    },
+    {
+      "id": "cs-big-o",
+      "subject": "Algorithms",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.477
+    },
+    {
+      "id": "ml-overfit",
+      "subject": "Machine learning",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 38.169
+    },
+    {
+      "id": "ml-precision",
+      "subject": "Machine learning",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.576
+    },
+    {
+      "id": "ml-transformer",
+      "subject": "Deep learning",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.643
+    },
+    {
+      "id": "ml-rag",
+      "subject": "Applied AI",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.788
+    },
+    {
+      "id": "bio-cell",
+      "subject": "Biology",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "Where does glycolysis occur in eukaryotic cells?",
+          "answer": "In the cytoplasm",
+          "difficulty": "easy",
+          "tags": [
+            "aerobic respiration",
+            "glycolysis",
+            "eukaryotic cells"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the primary purpose of the Krebs cycle in the mitochondrion?",
+          "answer": "To release carbon dioxide and load electron carriers like NADH",
+          "difficulty": "easy",
+          "tags": [
+            "krebs cycle",
+            "mitochondrial matrix",
+            "electron carriers"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the final electron acceptor in the electron transport chain?",
+          "answer": "Oxygen",
+          "difficulty": "easy",
+          "tags": [
+            "electron transport chain",
+            "final electron acceptor",
+            "aerobic respiration"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does the electron transport chain produce ATP?",
+          "answer": "By pumping protons across the inner membrane, creating a proton gradient that drives ATP synthase to produce ATP",
+          "difficulty": "medium",
+          "tags": [
+            "electron transport chain",
+            "proton gradient",
+            "atp synthase"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the key difference between aerobic respiration and fermentation in terms of ATP yield?",
+          "answer": "Aerobic respiration produces significantly more ATP (up to 36-38 ATP per glucose molecule) while fermentation only regenerates NAD+ but produces far less ATP (2 ATP per glucose molecule)",
+          "difficulty": "medium",
+          "tags": [
+            "aerobic respiration",
+            "fermentation",
+            "atp yield"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Aerobic respiration occurs in mitochondria and requires oxygen to produce a large amount of ATP. Glycolysis happens in the cytoplasm, breaking down glucose to pyruvate. The Krebs cycle and electron transport chain in the mitochondrion generate energy carriers like NADH and FADH2, which are used to produce ATP.",
+      "summary_support": 0.6875,
+      "latency_s": 11.269
+    },
+    {
+      "id": "bio-dna",
+      "subject": "Biology",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the semi-conservative nature of DNA replication?",
+          "answer": "Each new double helix contains one original strand and one newly built strand.",
+          "difficulty": "easy",
+          "tags": [
+            "dna replication",
+            "semi-conservative",
+            "double helix"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which enzyme unwinds the DNA double helix at the replication fork?",
+          "answer": "Helicase",
+          "difficulty": "easy",
+          "tags": [
+            "dna replication",
+            "enzyme",
+            "replication fork"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the role of single-strand binding proteins in DNA replication?",
+          "answer": "They keep the separated strands apart.",
+          "difficulty": "easy",
+          "tags": [
+            "dna replication",
+            "single-strand binding",
+            "strand separation"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "DNA replication is semi-conservative, meaning each new double helix has one original strand and one new strand. Helicase unwinds the DNA at the replication fork, and single-strand binding proteins hold the strands apart. DNA polymerase requires a primer to add nucleotides, and the leading strand is synthesized continuously while the lagging strand is made in Okazaki fragments that are later joined by DNA ligase.",
+      "summary_support": 0.8723,
+      "latency_s": 9.186
+    },
+    {
+      "id": "phy-newton",
+      "subject": "Physics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does Newton's first law state about an object's behavior?",
+          "answer": "An object stays at rest or moves at constant velocity unless a net external force acts on it; this tendency is called inertia.",
+          "difficulty": "easy",
+          "tags": [
+            "newtons first law",
+            "inertia"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does Newton's second law relate force, mass, and acceleration?",
+          "answer": "The net force equals mass times acceleration (F = ma).",
+          "difficulty": "easy",
+          "tags": [
+            "newtons second law",
+            "force",
+            "acceleration"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does Newton's third law state about forces?",
+          "answer": "Forces come in pairs: when one body pushes on another, the second pushes back with an equal and opposite force, acting on different bodies.",
+          "difficulty": "easy",
+          "tags": [
+            "newtons third law",
+            "action-reaction"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does friction depend on the normal force and coefficient of friction?",
+          "answer": "Friction opposes relative motion between surfaces and depends on the normal force and the coefficient of friction.",
+          "difficulty": "easy",
+          "tags": [
+            "friction",
+            "normal force",
+            "coefficient of friction"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the relationship between weight and mass?",
+          "answer": "Weight is the gravitational force on a mass, equal to mass times the gravitational field strength (W = mg).",
+          "difficulty": "easy",
+          "tags": [
+            "weight",
+            "gravitational field",
+            "mass"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Newton's first law defines inertia, stating objects resist changes in motion unless acted upon by a net force. The second law quantifies force as mass times acceleration (F = ma). The third law describes action-reaction force pairs.",
+      "summary_support": 0.6333,
+      "latency_s": 10.661
+    },
+    {
+      "id": "phy-circuits",
+      "subject": "Physics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is Ohm's law expressed as?",
+          "answer": "V = I * R",
+          "difficulty": "easy",
+          "tags": [
+            "ohms law",
+            "electrical principles"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 1,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": ", , { \"question\": \"In",
+      "summary_support": 0.0,
+      "latency_s": 12.648
+    },
+    {
+      "id": "chem-bonds",
+      "subject": "Chemistry",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What happens in an ionic bond?",
+          "answer": "One atom transfers electrons to another, producing oppositely charged ions held together by electrostatic attraction.",
+          "difficulty": "easy",
+          "tags": [
+            "ionic bond",
+            "electron transfer",
+            "electrostatic attraction"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do covalent bonds differ from ionic bonds in terms of electron behavior?",
+          "answer": "Atoms share pairs of electrons; when electronegativities differ, the sharing is unequal (polar covalent bond).",
+          "difficulty": "medium",
+          "tags": [
+            "covalent bond",
+            "polar covalent",
+            "electron sharing"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the key feature of metallic bonding?",
+          "answer": "Positive ions are surrounded by a sea of delocalized electrons, which explains electrical conductivity.",
+          "difficulty": "easy",
+          "tags": [
+            "metallic bonding",
+            "delocalized electrons",
+            "conductivity"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What type of bond is formed when hydrogen is bonded to nitrogen, oxygen, or fluorine and attracts to a lone pair on another molecule?",
+          "answer": "Hydrogen bonds (weak attractions between molecules).",
+          "difficulty": "easy",
+          "tags": [
+            "hydrogen bond",
+            "molecular attraction",
+            "polar"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why do metals conduct electricity in metallic bonding?",
+          "answer": "Because the positive ions are surrounded by a sea of delocalized electrons that can move freely to conduct electricity.",
+          "difficulty": "medium",
+          "tags": [
+            "metallic bonding",
+            "conduction",
+            "delocalized electrons"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "Ionic bonds form through electron transfer creating ions held by electrostatic forces. Covalent bonds involve electron sharing, which can be unequal in polar bonds. Metallic bonds feature delocalized electrons in a sea of positive ions, enabling conductivity.",
+      "summary_support": 0.7241,
+      "latency_s": 10.704
+    },
+    {
+      "id": "econ-supply",
+      "subject": "Economics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the equilibrium price in a competitive market?",
+          "answer": "The price at which the quantity demanded equals the quantity supplied.",
+          "difficulty": "easy",
+          "tags": [
+            "equilibrium price",
+            "competitive market",
+            "supply and demand"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 1,
+      "n_grounded": 1,
+      "duplicates": 0,
+      "summary": "question\": \"What is the primary purpose of a price floor in a market?\",",
+      "summary_support": 0.5,
+      "latency_s": 12.552
+    },
+    {
+      "id": "econ-inflation",
+      "subject": "Economics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 2,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "What is inflation?",
+          "answer": "A sustained rise in the general price level that reduces the purchasing power of money.",
+          "difficulty": "easy",
+          "tags": [
+            "inflation",
+            "consumer price index",
+            "purchasing power"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is inflation commonly measured?",
+          "answer": "With a consumer price index that tracks the cost of a fixed basket of goods over time.",
+          "difficulty": "easy",
+          "tags": [
+            "inflation",
+            "consumer price index",
+            "fixed basket"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What causes demand-pull inflation?",
+          "answer": "When total demand grows faster than the economy can produce.",
+          "difficulty": "easy",
+          "tags": [
+            "inflation",
+            "demand-pull",
+            "economic growth"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What causes cost-push inflation?",
+          "answer": "From rising input costs such as energy or wages.",
+          "difficulty": "easy",
+          "tags": [
+            "inflation",
+            "cost-push",
+            "input costs"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do central banks fight high inflation?",
+          "answer": "By raising interest rates, which makes borrowing more expensive and slows spending.",
+          "difficulty": "easy",
+          "tags": [
+            "central banks",
+            "interest rates",
+            "inflation"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Inflation is a sustained price rise reducing purchasing power. It's measured by a consumer price index tracking fixed goods. Central banks combat it by raising interest rates to slow spending.",
+      "summary_support": 0.8261,
+      "latency_s": 23.549
+    },
+    {
+      "id": "hist-industrial",
+      "subject": "History",
+      "succeeded": true,
+      "error": null,
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "When did the Industrial Revolution begin in Britain?",
+          "answer": "The Industrial Revolution began in Britain in the late eighteenth century.",
+          "difficulty": "easy",
+          "tags": [
+            "industrial revolution",
+            "britain",
+            "late eighteenth century"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What was the main change in textile production during the Industrial Revolution?",
+          "answer": "Mechanised spinning and weaving moved textile production from homes into factories.",
+          "difficulty": "easy",
+          "tags": [
+            "textile production",
+            "industrialization",
+            "factories"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Who improved the steam engine and patented it in 1769?",
+          "answer": "James Watt improved the steam engine and patented it in 1769.",
+          "difficulty": "easy",
+          "tags": [
+            "james watt",
+            "steam engine",
+            "patent"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What were Britain's key advantages for industrialization?",
+          "answer": "Britain had large coal and iron deposits, capital from trade, a growing population, and a network of canals.",
+          "difficulty": "medium",
+          "tags": [
+            "britain",
+            "advantages",
+            "coal",
+            "iron",
+            "canals"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How did the Industrial Revolution spread to other countries?",
+          "answer": "Over the nineteenth century, industrialisation spread to Belgium, Germany, the United States, and Japan.",
+          "difficulty": "hard",
+          "tags": [
+            "industrial spread",
+            "globalization",
+            "nineteenth century"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "The Industrial Revolution began in Britain in the late 18th century, transforming textile production through mechanized methods. James Watt's improved steam engine, patented in 1769, revolutionized power generation. Britain's advantages like coal and iron resources, capital, and canals facilitated early industrialization.",
+      "summary_support": 0.6176,
+      "latency_s": 36.42
+    },
+    {
+      "id": "geo-monsoon",
+      "subject": "Geography",
+      "succeeded": true,
+      "error": null,
+      "attempts": 2,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [
+        {
+          "question": "What causes the Indian summer monsoon?",
+          "answer": "Land heats faster than the surrounding ocean, creating low pressure over the subcontinent that draws in moist south-westerly winds from the Indian Ocean.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "indian summer",
+            "western ghats",
+            "himalayas",
+            "deccan plateau"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why does the monsoon bring heavy rain to the Western Ghats and Himalayas?",
+          "answer": "As the air rises over the Western Ghats and Himalayas it cools and releases heavy rain.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "indian summer",
+            "western ghats",
+            "himalayas",
+            "deccan plateau"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the main reason for the rain shadow effect in the Deccan plateau?",
+          "answer": "The retreating monsoon in October and November brings rain to the south-east coast, including Tamil Nadu.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "indian summer",
+            "deccan plateau",
+            "rain shadow"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does the timing of the monsoon affect agriculture?",
+          "answer": "The timing and strength of the monsoon strongly affect agriculture, water supply and the wider economy.",
+          "difficulty": "easy",
+          "tags": [
+            "agriculture",
+            "water supply",
+            "monsoon"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the primary mechanism for the monsoon's seasonal reversal?",
+          "answer": "Summer the land heats faster than the surrounding ocean, creating low pressure over the subcontinent that draws in moist south-westerly winds from the Indian Ocean.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "indian summer",
+            "western ghats",
+            "himalayas"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "The Indian summer monsoon is driven by seasonal land-ocean temperature contrasts, with the subcontinent heating faster than the ocean, creating low pressure that draws in moist winds. This results in heavy rain over the Western Ghats and Himalayas while the Deccan plateau experiences drier conditions. The monsoon's timing and strength significantly impact agriculture, water supply, and the economy.",
+      "summary_support": 0.75,
+      "latency_s": 23.536
+    },
+    {
+      "id": "cs-git",
+      "subject": "Software engineering",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.575
+    },
+    {
+      "id": "cs-http",
+      "subject": "Web development",
+      "succeeded": false,
+      "error": "'qwen3-vl:2b' spent its whole token budget on hidden reasoning and returned no answer. Use an instruct (non-thinking) model or raise max tokens.",
+      "attempts": 3,
+      "used_fallback": false,
+      "json_first_try": false,
+      "cards": [],
+      "n_cards": 0,
+      "n_grounded": 0,
+      "duplicates": 0,
+      "summary": "",
+      "summary_support": 0.0,
+      "latency_s": 37.711
+    }
+  ]
+}

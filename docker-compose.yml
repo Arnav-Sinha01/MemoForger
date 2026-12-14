@@ -1,0 +1,28 @@
+# docker compose up -d && docker compose exec ollama ollama pull qwen2.5:3b
+# API docs: http://127.0.0.1:8000/docs
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+    # GPU: uncomment on a host with the NVIDIA container toolkit
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+  api:
+    build: .
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      MEMOFORGE_MODEL: qwen2.5:3b
+      MEMOFORGE_MAX_UPLOAD_MB: "25"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-models:

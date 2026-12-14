@@ -29,9 +29,9 @@ import logging
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Generator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Generator, List, Optional
 
 # ---------------------------------------------------------------------------
 # Optional heavy imports are done inside methods to keep module import fast
@@ -44,6 +44,7 @@ logger = logging.getLogger(__name__)
 # ============================================================
 # Custom exception hierarchy
 # ============================================================
+
 
 class IngestionError(Exception):
     """Base class for all ingestion-related errors."""
@@ -77,6 +78,7 @@ class UnsupportedFormatError(IngestionError):
 # Data structures
 # ============================================================
 
+
 @dataclass
 class DocumentChunk:
     """
@@ -102,6 +104,7 @@ class DocumentChunk:
         True when the source page/content could not be read as text and the
         VLM should be directed to use its vision encoder for this chunk.
     """
+
     source_file: str
     chunk_index: int
     total_chunks: int
@@ -119,6 +122,7 @@ class DocumentChunk:
 # ============================================================
 # Sliding-window text chunker
 # ============================================================
+
 
 class TextChunker:
     """
@@ -138,13 +142,11 @@ class TextChunker:
 
     def __init__(self, chunk_size: int = 512, overlap: int = 64) -> None:
         if overlap >= chunk_size:
-            raise ValueError(
-                f"overlap ({overlap}) must be strictly less than chunk_size ({chunk_size})."
-            )
+            raise ValueError(f"overlap ({overlap}) must be strictly less than chunk_size ({chunk_size}).")
         self.chunk_size = chunk_size
         self.overlap = overlap
 
-    def chunk(self, text: str) -> List[str]:
+    def chunk(self, text: str) -> list[str]:
         """
         Split *text* into a list of word-windowed strings.
 
@@ -154,7 +156,7 @@ class TextChunker:
         if not words:
             return []
 
-        chunks: List[str] = []
+        chunks: list[str] = []
         step = self.chunk_size - self.overlap  # advance by this many words per iteration
         start = 0
 
@@ -172,6 +174,7 @@ class TextChunker:
 # ============================================================
 # PDF heuristic cleaner
 # ============================================================
+
 
 class _PDFCleaner:
     """
@@ -199,12 +202,12 @@ class _PDFCleaner:
 
     # Patterns that unambiguously flag a line as noise.
     _NOISE_PATTERNS = [
-        re.compile(r"^\s*\d+\s*$"),                      # standalone page numbers
-        re.compile(r"^\s*[ivxlcdmIVXLCDM]+\s*$"),        # roman numerals alone
+        re.compile(r"^\s*\d+\s*$"),  # standalone page numbers
+        re.compile(r"^\s*[ivxlcdmIVXLCDM]+\s*$"),  # roman numerals alone
         re.compile(r"^\s*page\s+\d+\s*(of\s+\d+)?\s*$", re.IGNORECASE),  # "Page 3 of 10"
-        re.compile(r"^\s*[-–—]+\s*\d+\s*[-–—]+\s*$"),   # — 5 — style footers
-        re.compile(r"^https?://\S+$"),                    # bare URLs on their own line
-        re.compile(r"^\s*©.{0,80}$"),                     # copyright lines
+        re.compile(r"^\s*[-–—]+\s*\d+\s*[-–—]+\s*$"),  # — 5 — style footers
+        re.compile(r"^https?://\S+$"),  # bare URLs on their own line
+        re.compile(r"^\s*©.{0,80}$"),  # copyright lines
         re.compile(r"^\s*all rights reserved\.?\s*$", re.IGNORECASE),
         re.compile(r"^\s*confidential\.?\s*$", re.IGNORECASE),
         re.compile(r"^\s*draft\.?\s*$", re.IGNORECASE),
@@ -214,7 +217,7 @@ class _PDFCleaner:
     def __init__(self) -> None:
         self._blacklist: set[str] = set()
 
-    def calibrate(self, page_texts: List[str]) -> None:
+    def calibrate(self, page_texts: list[str]) -> None:
         """
         First pass: build the blacklist from repeated short lines.
 
@@ -242,9 +245,7 @@ class _PDFCleaner:
                         seen_on_page.add(normalized)
 
         cutoff = max(2, int(total_pages * self.REPETITION_THRESHOLD))
-        self._blacklist = {
-            line for line, count in line_counter.items() if count >= cutoff
-        }
+        self._blacklist = {line for line, count in line_counter.items() if count >= cutoff}
         logger.debug("PDF cleaner blacklist contains %d entries.", len(self._blacklist))
 
     def clean_page(self, raw_text: str) -> str:
@@ -253,7 +254,7 @@ class _PDFCleaner:
 
         Returns cleaned text with normalized whitespace.
         """
-        cleaned_lines: List[str] = []
+        cleaned_lines: list[str] = []
 
         for raw_line in raw_text.splitlines():
             line = raw_line.strip()
@@ -281,6 +282,7 @@ class _PDFCleaner:
 # ============================================================
 # Main DocumentIngestor class
 # ============================================================
+
 
 class DocumentIngestor:
     """
@@ -312,7 +314,7 @@ class DocumentIngestor:
         self,
         chunk_size: int = 512,
         overlap: int = 64,
-        pdf_password: Optional[str] = None,
+        pdf_password: str | None = None,
         excel_max_rows: int = 2000,
     ) -> None:
         self.chunker = TextChunker(chunk_size=chunk_size, overlap=overlap)
@@ -323,7 +325,7 @@ class DocumentIngestor:
     # Public API
     # ------------------------------------------------------------------
 
-    def ingest(self, file_path: str | Path) -> List[DocumentChunk]:
+    def ingest(self, file_path: str | Path) -> list[DocumentChunk]:
         """
         Parse *file_path* and return a list of DocumentChunk objects.
 
@@ -352,8 +354,7 @@ class DocumentIngestor:
         ext = path.suffix.lower()
         if ext not in self.SUPPORTED_EXTENSIONS:
             raise UnsupportedFormatError(
-                f"'{ext}' is not supported. Accepted formats: "
-                f"{', '.join(sorted(self.SUPPORTED_EXTENSIONS))}"
+                f"'{ext}' is not supported. Accepted formats: {', '.join(sorted(self.SUPPORTED_EXTENSIONS))}"
             )
 
         logger.info("Ingesting '%s' (format: %s)", path.name, ext)
@@ -386,7 +387,7 @@ class DocumentIngestor:
             )
 
         # --- Chunk the clean text ---
-        chunks: List[DocumentChunk] = []
+        chunks: list[DocumentChunk] = []
         source = str(path)
 
         if full_text.strip():
@@ -396,7 +397,7 @@ class DocumentIngestor:
                     DocumentChunk(
                         source_file=source,
                         chunk_index=idx,
-                        total_chunks=-1,   # stamped below
+                        total_chunks=-1,  # stamped below
                         text=window,
                         metadata={"format": ext.lstrip(".")},
                     )
@@ -421,9 +422,7 @@ class DocumentIngestor:
         for chunk in chunks:
             chunk.total_chunks = total
 
-        logger.info(
-            "Produced %d chunk(s) from '%s'.", total, path.name
-        )
+        logger.info("Produced %d chunk(s) from '%s'.", total, path.name)
         return chunks
 
     # ------------------------------------------------------------------
@@ -447,23 +446,18 @@ class DocumentIngestor:
         """
         try:
             import fitz  # PyMuPDF
-        except ImportError:
-            raise ImportError(
-                "PyMuPDF is required for PDF parsing. Install it with: pip install pymupdf"
-            )
+        except ImportError as exc:
+            raise ImportError("PyMuPDF is required for PDF parsing. Install it with: pip install pymupdf") from exc
 
         # --- Open ---
         try:
             doc = fitz.open(str(path))
         except fitz.FileDataError as exc:
             raise CorruptedFileError(
-                f"'{path.name}' could not be opened by PyMuPDF. "
-                f"The file may be corrupted. Detail: {exc}"
+                f"'{path.name}' could not be opened by PyMuPDF. The file may be corrupted. Detail: {exc}"
             ) from exc
         except Exception as exc:
-            raise CorruptedFileError(
-                f"Unexpected error opening '{path.name}': {exc}"
-            ) from exc
+            raise CorruptedFileError(f"Unexpected error opening '{path.name}': {exc}") from exc
 
         # --- Handle encryption ---
         if doc.is_encrypted:
@@ -476,9 +470,7 @@ class DocumentIngestor:
             success = doc.authenticate(self.pdf_password)
             if not success:
                 doc.close()
-                raise PasswordProtectedError(
-                    f"The supplied password for '{path.name}' is incorrect."
-                )
+                raise PasswordProtectedError(f"The supplied password for '{path.name}' is incorrect.")
 
         page_count = doc.page_count
         if page_count == 0:
@@ -488,12 +480,12 @@ class DocumentIngestor:
         # --- First pass: collect raw page texts for calibration ---
         # We read text from all pages here but discard it after calibration
         # to keep peak memory low (strings are short-lived).
-        raw_page_texts: List[str] = []
+        raw_page_texts: list[str] = []
         for page_num in range(page_count):
             page = doc.load_page(page_num)
             raw_page_texts.append(page.get_text("text"))  # type: ignore[attr-defined]
             # Immediately release the page object's resources
-            page = None  # noqa: redefinition aids GC
+            page = None  # drop the reference so PyMuPDF can free the page
 
         # Check for image-only PDF (no text on any page)
         total_text_chars = sum(len(t) for t in raw_page_texts)
@@ -545,7 +537,9 @@ class DocumentIngestor:
         doc.close()
         logger.debug(
             "PDF '%s': %d text pages, %d image-only pages.",
-            path.name, text_page_count, vision_page_count,
+            path.name,
+            text_page_count,
+            vision_page_count,
         )
 
     def _parse_txt(self, path: Path) -> Generator[dict, None, None]:
@@ -560,14 +554,10 @@ class DocumentIngestor:
             try:
                 raw = path.read_text(encoding="utf-8")
             except UnicodeDecodeError:
-                logger.warning(
-                    "'%s' is not UTF-8; falling back to latin-1.", path.name
-                )
+                logger.warning("'%s' is not UTF-8; falling back to latin-1.", path.name)
                 raw = path.read_text(encoding="latin-1")
         except OSError as exc:
-            raise CorruptedFileError(
-                f"Could not read '{path.name}': {exc}"
-            ) from exc
+            raise CorruptedFileError(f"Could not read '{path.name}': {exc}") from exc
 
         # NFC normalisation collapses combining characters (e.g., e + ́ → é)
         text = unicodedata.normalize("NFC", raw)
@@ -600,12 +590,10 @@ class DocumentIngestor:
         """
         try:
             from docx import Document  # python-docx
-            from docx.oxml.ns import qn
-        except ImportError:
+        except ImportError as exc:
             raise ImportError(
-                "python-docx is required for .docx parsing. "
-                "Install it with: pip install python-docx"
-            )
+                "python-docx is required for .docx parsing. Install it with: pip install python-docx"
+            ) from exc
 
         try:
             doc = Document(str(path))
@@ -616,7 +604,7 @@ class DocumentIngestor:
                 f"The file may be corrupted or not a valid .docx. Detail: {exc}"
             ) from exc
 
-        lines: List[str] = []
+        lines: list[str] = []
 
         for para in doc.paragraphs:
             # Strip surrounding whitespace from the raw text
@@ -643,9 +631,7 @@ class DocumentIngestor:
                 lines.append(text)
 
         if not lines:
-            raise EmptyDocumentError(
-                f"'{path.name}' contains no extractable text paragraphs."
-            )
+            raise EmptyDocumentError(f"'{path.name}' contains no extractable text paragraphs.")
 
         full_text = "\n\n".join(lines)
 
@@ -686,22 +672,21 @@ class DocumentIngestor:
         """
         try:
             import pandas as pd
-        except ImportError:
+        except ImportError as exc:
             raise ImportError(
-                "pandas is required for .xlsx parsing. "
-                "Install it with: pip install pandas openpyxl"
-            )
+                "pandas is required for .xlsx parsing. Install it with: pip install pandas openpyxl"
+            ) from exc
 
         try:
             # read sheet names without loading data
             import openpyxl
+
             wb_meta = openpyxl.load_workbook(str(path), read_only=True, data_only=True)
             sheet_names = wb_meta.sheetnames
             wb_meta.close()
         except Exception as exc:
             raise CorruptedFileError(
-                f"'{path.name}' could not be opened as an Excel workbook. "
-                f"The file may be corrupted. Detail: {exc}"
+                f"'{path.name}' could not be opened as an Excel workbook. The file may be corrupted. Detail: {exc}"
             ) from exc
 
         if not sheet_names:
@@ -719,10 +704,7 @@ class DocumentIngestor:
                     engine="openpyxl",
                 )
             except Exception as exc:
-                logger.warning(
-                    "Could not read sheet '%s' in '%s': %s",
-                    sheet_name, path.name, exc
-                )
+                logger.warning("Could not read sheet '%s' in '%s': %s", sheet_name, path.name, exc)
                 continue
 
             # Drop completely empty rows and columns
@@ -762,9 +744,7 @@ class DocumentIngestor:
             }
 
         if not any_content:
-            raise EmptyDocumentError(
-                f"'{path.name}' contains no usable data in any sheet."
-            )
+            raise EmptyDocumentError(f"'{path.name}' contains no usable data in any sheet.")
 
     def _parse_pptx(self, path: Path) -> Generator[dict, None, None]:
         """
@@ -779,18 +759,16 @@ class DocumentIngestor:
         """
         try:
             from pptx import Presentation
-        except ImportError:
+        except ImportError as exc:
             raise ImportError(
-                "python-pptx is required for .pptx parsing. "
-                "Install it with: pip install python-pptx"
-            )
+                "python-pptx is required for .pptx parsing. Install it with: pip install python-pptx"
+            ) from exc
 
         try:
             presentation = Presentation(str(path))
         except Exception as exc:
             raise CorruptedFileError(
-                f"'{path.name}' could not be opened as a PowerPoint deck. "
-                f"The file may be corrupted. Detail: {exc}"
+                f"'{path.name}' could not be opened as a PowerPoint deck. The file may be corrupted. Detail: {exc}"
             ) from exc
 
         if not presentation.slides:
@@ -800,7 +778,7 @@ class DocumentIngestor:
         total_slides = len(presentation.slides)
 
         for index, slide in enumerate(presentation.slides, start=1):
-            lines: List[str] = []
+            lines: list[str] = []
 
             title = slide.shapes.title.text.strip() if slide.shapes.title and slide.shapes.title.text else ""
             if title:
@@ -857,9 +835,7 @@ class DocumentIngestor:
             }
 
         if emitted == 0:
-            raise EmptyDocumentError(
-                f"'{path.name}' contains no extractable slide text."
-            )
+            raise EmptyDocumentError(f"'{path.name}' contains no extractable slide text.")
 
     # ------------------------------------------------------------------
     # Excel helper formatters
@@ -878,9 +854,9 @@ class DocumentIngestor:
         # Build header row
         headers = [str(col) for col in df.columns]
         header_row = "| " + " | ".join(headers) + " |"
-        separator  = "| " + " | ".join(["---"] * len(headers)) + " |"
+        separator = "| " + " | ".join(["---"] * len(headers)) + " |"
 
-        rows: List[str] = [f"## Sheet: {sheet_name}\n", header_row, separator]
+        rows: list[str] = [f"## Sheet: {sheet_name}\n", header_row, separator]
 
         for _, row in df.iterrows():
             # Convert each cell to string; truncate overly long cells
@@ -902,7 +878,7 @@ class DocumentIngestor:
         If there is only one column, each row value is emitted as a
         plain bullet point.
         """
-        lines: List[str] = [f"## Sheet: {sheet_name}\n"]
+        lines: list[str] = [f"## Sheet: {sheet_name}\n"]
         df = df.fillna("")
 
         if len(df.columns) == 1:
@@ -926,11 +902,12 @@ class DocumentIngestor:
 # Convenience generator for memory-sensitive pipelines
 # ============================================================
 
+
 def ingest_stream(
     file_path: str | Path,
     chunk_size: int = 512,
     overlap: int = 64,
-    pdf_password: Optional[str] = None,
+    pdf_password: str | None = None,
     excel_max_rows: int = 2000,
 ) -> Generator[DocumentChunk, None, None]:
     """
@@ -955,8 +932,7 @@ def ingest_stream(
         pdf_password=pdf_password,
         excel_max_rows=excel_max_rows,
     )
-    for chunk in ingestor.ingest(file_path):
-        yield chunk
+    yield from ingestor.ingest(file_path)
 
 
 # ============================================================
@@ -976,7 +952,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     target = sys.argv[1]
-    print(f"\n{'='*60}\nIngesting: {target}\n{'='*60}")
+    print(f"\n{'=' * 60}\nIngesting: {target}\n{'=' * 60}")
 
     try:
         ingestor = DocumentIngestor(chunk_size=512, overlap=64)

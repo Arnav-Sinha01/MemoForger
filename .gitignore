@@ -27,3 +27,8 @@ Thumbs.db
 trace.txt
 test_ollama_out.txt
 tmp_export_validation/
+
+# eval scratch
+evals/results/*.tmp
+coverage.xml
+.coverage

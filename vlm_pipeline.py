@@ -9,14 +9,16 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import os
 import re
 import subprocess
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from typing import Callable, List, Optional, Tuple
 
 import requests
+
 try:
     import fitz  # PyMuPDF
 except ImportError:
@@ -26,20 +28,33 @@ from ingestion_engine import DocumentChunk
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_MODEL_ID = "qwen3-vl:2b"
-OLLAMA_BASE_URL = "http://localhost:11434"
+# Both can be overridden from the environment (used by the Docker image and the eval harness).
+# Text chunks go to a small instruct model; scanned pages need a vision-language model.
+DEFAULT_MODEL_ID = os.environ.get("MEMOFORGE_MODEL", "qwen2.5:3b")
+VISION_MODEL_ID = os.environ.get("MEMOFORGE_VISION_MODEL", "qwen3-vl:2b")
+VISION_NUM_PREDICT = 4096  # thinking-style VLMs reason before answering; give image chunks more room
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+REQUEST_TIMEOUT_S = float(os.environ.get("MEMOFORGE_TIMEOUT_S", "120"))
 
 # ── Exceptions ────────────────────────────────────────────────────────────────
 
-class ModelLoadError(Exception): pass
-class PipelineError(Exception): pass
+
+class ModelLoadError(Exception):
+    """Ollama is unreachable or the requested model cannot be prepared."""
+
+
+class PipelineError(Exception):
+    """A chunk could not be prepared for inference."""
+
 
 # ── Enums & Config ────────────────────────────────────────────────────────────
+
 
 class TaskType(Enum):
     FLASHCARDS = auto()
     SUMMARY = auto()
     COMBINED = auto()
+
 
 @dataclass
 class GenerationConfig:
@@ -56,38 +71,45 @@ class GenerationConfig:
     retry_on_parse_failure: bool = True
     anki_export: bool = False
 
+
 # ── Dataclasses (Required by main.py and verification_hub.py) ─────────────────
+
 
 @dataclass
 class Flashcard:
     question: str
     answer: str
     difficulty: str = "medium"
-    tags: List[str] = field(default_factory=list)
+    tags: list[str] = field(default_factory=list)
     source_chunk_index: int = -1
+
 
 @dataclass
 class GenerationResult:
     chunk_index: int
     source_file: str
-    flashcards: List[Flashcard] = field(default_factory=list)
+    flashcards: list[Flashcard] = field(default_factory=list)
     summary: str = ""
     was_vision_chunk: bool = False
-    error: Optional[str] = None
+    error: str | None = None
     latency_seconds: float = 0.0
+    attempts: int = 0  # model calls made for this chunk (retries included)
+    used_fallback: bool = False  # True when cards were recovered from non-JSON output
 
     @property
     def succeeded(self) -> bool:
         return self.error is None
 
+
 # ── Public API ────────────────────────────────────────────────────────────────
+
 
 class VLMPipeline:
     def __init__(self, model_id: str = DEFAULT_MODEL_ID):
         self.model_id = (model_id or DEFAULT_MODEL_ID).strip()
         self.is_loaded = False
 
-    def load_model(self, status_callback: Optional[Callable[[str], None]] = None) -> None:
+    def load_model(self, status_callback: Callable[[str], None] | None = None) -> None:
         """Ensure Ollama is reachable and the selected model is available."""
         try:
             self._ensure_ollama_runtime(status_callback=status_callback)
@@ -99,37 +121,32 @@ class VLMPipeline:
                 models = self._get_available_models()
                 if not any(self.model_id == m or self.model_id in m for m in models):
                     raise ModelLoadError(
-                        f"Model '{self.model_id}' could not be installed. "
-                        f"Try manually: ollama pull {self.model_id}"
+                        f"Model '{self.model_id}' could not be installed. Try manually: ollama pull {self.model_id}"
                     )
             self.is_loaded = True
             if status_callback:
                 status_callback(f"Model '{self.model_id}' is ready.")
-        except requests.exceptions.RequestException:
-            raise ModelLoadError(f"Could not connect to Ollama at {OLLAMA_BASE_URL}. Is it running?")
+        except requests.exceptions.RequestException as exc:
+            raise ModelLoadError(f"Could not connect to Ollama at {OLLAMA_BASE_URL}. Is it running?") from exc
         except ModelLoadError:
             raise
         except Exception as exc:
-            raise ModelLoadError(f"Unable to prepare model '{self.model_id}': {exc}")
+            raise ModelLoadError(f"Unable to prepare model '{self.model_id}': {exc}") from exc
 
     def unload_model(self) -> None:
         """Frees VRAM by telling Ollama to drop the model from memory."""
         try:
-            requests.post(
-                f"{OLLAMA_BASE_URL}/api/chat",
-                json={"model": self.model_id, "keep_alive": 0},
-                timeout=5
-            )
+            requests.post(f"{OLLAMA_BASE_URL}/api/chat", json={"model": self.model_id, "keep_alive": 0}, timeout=5)
         except Exception:
             pass
         self.is_loaded = False
 
-    def _get_available_models(self) -> List[str]:
+    def _get_available_models(self) -> list[str]:
         resp = requests.get(f"{OLLAMA_BASE_URL}/api/tags", timeout=8)
         resp.raise_for_status()
         return [m.get("name", "") for m in resp.json().get("models", [])]
 
-    def _ensure_ollama_runtime(self, status_callback: Optional[Callable[[str], None]] = None) -> None:
+    def _ensure_ollama_runtime(self, status_callback: Callable[[str], None] | None = None) -> None:
         if self._is_ollama_api_ready():
             return
 
@@ -207,7 +224,7 @@ class VLMPipeline:
                 "Could not run winget to install Ollama. Install Ollama manually from https://ollama.com/download/windows"
             ) from exc
 
-    def _pull_model(self, status_callback: Optional[Callable[[str], None]] = None) -> None:
+    def _pull_model(self, status_callback: Callable[[str], None] | None = None) -> None:
         pull_resp = requests.post(
             f"{OLLAMA_BASE_URL}/api/pull",
             json={"name": self.model_id, "stream": True},
@@ -239,11 +256,11 @@ class VLMPipeline:
                     status_callback(status)
 
     def run(
-        self, 
-        chunks: List[DocumentChunk], 
-        config, 
-        progress_callback: Optional[Callable[[int, int, GenerationResult], None]] = None
-    ) -> List[GenerationResult]:
+        self,
+        chunks: list[DocumentChunk],
+        config,
+        progress_callback: Callable[[int, int, GenerationResult], None] | None = None,
+    ) -> list[GenerationResult]:
         """Main entry point called by the orchestrator."""
         if not self.is_loaded:
             self.load_model()
@@ -259,18 +276,28 @@ class VLMPipeline:
 
         return results
 
+    @staticmethod
+    def is_vision_model(model_id: str) -> bool:
+        name = (model_id or "").lower()
+        return any(k in name for k in ("-vl", "vl:", "vision", "llava", "moondream", "minicpm-v", "gemma3"))
+
+    def model_for(self, chunk: DocumentChunk) -> str:
+        """Route scanned/image-only chunks to a vision model when the selected model is text-only."""
+        if chunk.requires_vision and not self.is_vision_model(self.model_id):
+            return VISION_MODEL_ID
+        return self.model_id
+
     def _process_chunk(self, chunk: DocumentChunk, config) -> GenerationResult:
         import time
+
         start_time = time.time()
-        
+
         result = GenerationResult(
-            chunk_index=chunk.chunk_index,
-            source_file=chunk.source_file,
-            was_vision_chunk=chunk.requires_vision
+            chunk_index=chunk.chunk_index, source_file=chunk.source_file, was_vision_chunk=chunk.requires_vision
         )
 
         try:
-            images_b64: List[str] = []
+            images_b64: list[str] = []
             text_content = chunk.text
             wants_flashcards, wants_summary = self._resolve_task_flags(config)
 
@@ -278,7 +305,7 @@ class VLMPipeline:
             if chunk.requires_vision:
                 if not fitz:
                     raise PipelineError("PyMuPDF is required for vision chunks. Run: pip install pymupdf")
-                
+
                 doc = fitz.open(chunk.source_file)
                 page_num = chunk.metadata.get("page", 1) - 1
                 page = doc.load_page(page_num)
@@ -300,15 +327,20 @@ class VLMPipeline:
             if images_b64:
                 message["images"] = images_b64
 
+            model_id = self.model_for(chunk)
+            num_predict = int(getattr(config, "max_new_tokens", 1024) or 1024)
+            if chunk.requires_vision:
+                num_predict = max(num_predict, VISION_NUM_PREDICT)
             payload = {
-                "model": self.model_id,
+                "model": model_id,
                 "messages": [{"role": "system", "content": system_prompt}, message],
                 "stream": False,
+                "think": False,  # ask thinking-capable models to answer directly (ignored by others)
                 "options": {
                     "temperature": float(getattr(config, "temperature", 0.3) or 0.3),
                     "top_p": float(getattr(config, "top_p", 0.9) or 0.9),
                     "repeat_penalty": float(getattr(config, "repetition_penalty", 1.1) or 1.1),
-                    "num_predict": int(getattr(config, "max_new_tokens", 1024) or 1024),
+                    "num_predict": num_predict,
                 },
             }
             if wants_flashcards and not wants_summary:
@@ -316,13 +348,21 @@ class VLMPipeline:
                 payload["format"] = "json"
             # We rely on our regex parser because strict 'json' format often breaks small LLM arrays
             max_attempts = 3 if getattr(config, "retry_on_parse_failure", True) else 1
-            
+
             for attempt in range(max_attempts):
+                result.attempts = attempt + 1
+                result.used_fallback = False
                 try:
-                    resp = requests.post(f"{OLLAMA_BASE_URL}/api/chat", json=payload, timeout=120)
+                    resp = requests.post(f"{OLLAMA_BASE_URL}/api/chat", json=payload, timeout=REQUEST_TIMEOUT_S)
                     resp.raise_for_status()
-                    
-                    content = resp.json().get("message", {}).get("content", "")
+
+                    body = resp.json()
+                    content = body.get("message", {}).get("content", "")
+                    if not content.strip() and body.get("message", {}).get("thinking"):
+                        raise ValueError(
+                            f"'{model_id}' spent its whole token budget on hidden reasoning and returned no answer. "
+                            "Use an instruct (non-thinking) model or raise max tokens."
+                        )
                     self._parse_output(
                         content=content,
                         result=result,
@@ -331,27 +371,27 @@ class VLMPipeline:
                         config=config,
                         source_text=text_content,
                     )
-                    
+
                     # If we expected flashcards but got none, throw an error to trigger retry
                     if wants_flashcards and not result.flashcards:
                         raise ValueError("Model hallucinated or returned empty JSON array.")
                     if wants_summary and not result.summary.strip():
                         raise ValueError("Model returned no summary text.")
-                        
+
                     # Success
                     result.error = None
                     break
 
                 except Exception as e:
                     result.error = str(e)
-                    logger.warning(f"Chunk inference attempt {attempt+1}/{max_attempts} failed: {e}")
+                    logger.warning(f"Chunk inference attempt {attempt + 1}/{max_attempts} failed: {e}")
                     result.flashcards = []
                     result.summary = ""
 
         except Exception as e:
             result.error = f"Pre-inference processing error: {e}"
             logger.error(f"Chunk processing failed: {e}")
-            
+
         result.latency_seconds = time.time() - start_time
         return result
 
@@ -365,6 +405,9 @@ class VLMPipeline:
         source_text: str,
     ) -> None:
         """Extract flashcards and/or summary from the model response."""
+        if not (content or "").strip():
+            # An empty reply is a failed call, not content: retry instead of building template cards from the source.
+            raise ValueError("Model returned an empty reply.")
         if wants_flashcards:
             max_cards = max(1, int(getattr(config, "max_flashcards", 8) or 8))
             try:
@@ -376,14 +419,13 @@ class VLMPipeline:
                     max_cards=max_cards,
                 )
                 if not cards_data:
-                    raise ValueError(str(exc))
+                    raise ValueError(str(exc)) from exc
+                result.used_fallback = True
             for card in cards_data[:max_cards]:
                 question = self._clean_generated_field(
                     str(card.get("question", card.get("front", card.get("Question", ""))))
                 )
-                answer = self._clean_generated_field(
-                    str(card.get("answer", card.get("back", card.get("Answer", ""))))
-                )
+                answer = self._clean_generated_field(str(card.get("answer", card.get("back", card.get("Answer", "")))))
                 if not question or not answer:
                     continue
                 raw_tags = card.get("tags", [])
@@ -419,7 +461,7 @@ class VLMPipeline:
                 summary_text = self._clean_generated_field(content)[:500]
             result.summary = self._limit_summary_sentences(summary_text, max_sentences)
 
-    def _resolve_task_flags(self, config: GenerationConfig) -> Tuple[bool, bool]:
+    def _resolve_task_flags(self, config: GenerationConfig) -> tuple[bool, bool]:
         task = getattr(config, "task_type", getattr(config, "task", None))
         task_name = task.name if hasattr(task, "name") else str(task).upper()
         wants_flashcards = ("FLASHCARD" in task_name) or ("COMBINED" in task_name)
@@ -438,8 +480,7 @@ class VLMPipeline:
         ]
         if wants_flashcards:
             prompt_parts.append(
-                "Return JSON flashcards as an array with objects using keys: "
-                "question, answer, difficulty, tags."
+                "Return JSON flashcards as an array with objects using keys: question, answer, difficulty, tags."
             )
             if not wants_summary:
                 prompt_parts.append("Output only valid JSON. Do not add commentary.")
@@ -462,8 +503,8 @@ class VLMPipeline:
         return " ".join(prompt_parts)
 
     @staticmethod
-    def _extract_flashcard_array(content: str) -> List[dict]:
-        candidates: List[str] = []
+    def _extract_flashcard_array(content: str) -> list[dict]:
+        candidates: list[str] = []
 
         fenced_json_blocks = re.findall(r"```json\s*(.*?)```", content, re.DOTALL | re.IGNORECASE)
         fenced_any_blocks = re.findall(r"```\s*(.*?)```", content, re.DOTALL)
@@ -472,7 +513,7 @@ class VLMPipeline:
         candidates.extend(block.strip() for block in fenced_any_blocks if block.strip())
         candidates.append(content.strip())
 
-        last_error: Optional[Exception] = None
+        last_error: Exception | None = None
         for candidate in candidates:
             try:
                 parsed = VLMPipeline._decode_first_json_value(candidate)
@@ -509,7 +550,7 @@ class VLMPipeline:
         return parsed
 
     @staticmethod
-    def _fallback_flashcards_from_text(model_text: str, source_text: str, max_cards: int) -> List[dict]:
+    def _fallback_flashcards_from_text(model_text: str, source_text: str, max_cards: int) -> list[dict]:
         """
         Build flashcards from non-JSON model output.
 
@@ -517,7 +558,7 @@ class VLMPipeline:
         1) Parse explicit Q:/A: pairs.
         2) If absent, derive cards from informative sentences.
         """
-        cards: List[dict] = []
+        cards: list[dict] = []
         text = (model_text or "").strip()
         src = (source_text or "").strip()
 
@@ -580,7 +621,7 @@ class VLMPipeline:
         text = re.sub(r"```(?:json)?\s*.*?```", " ", text, flags=re.DOTALL | re.IGNORECASE)
         marker = re.search(r"\bsummary\b\s*[:\-]\s*", text, flags=re.IGNORECASE)
         if marker:
-            text = text[marker.end():]
+            text = text[marker.end() :]
         if remove_card_json:
             text = re.sub(
                 r"\[\s*\{.*?(?:question|answer|flashcards|difficulty|tags).*?\}\s*\]",
@@ -662,7 +703,7 @@ class VLMPipeline:
             return False
         if re.search(r"\"(?:question|answer|flashcards|difficulty|tags)\"\s*:", snippet, re.IGNORECASE):
             return True
-        structural_chars = sum(1 for ch in snippet if ch in "{}[]\":,")
+        structural_chars = sum(1 for ch in snippet if ch in '{}[]":,')
         ratio = structural_chars / max(1, len(snippet))
         return ratio > 0.08 and ("{" in snippet or "[" in snippet)
 

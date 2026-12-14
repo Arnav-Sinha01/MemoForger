@@ -1,9 +1,10 @@
-customtkinter
-tkinterdnd2
-requests
-pymupdf
-python-docx
-python-pptx
-pandas
-openpyxl
-genanki
+# Desktop app (CustomTkinter UI) + shared pipeline
+customtkinter>=5.2
+tkinterdnd2>=0.4
+requests>=2.31
+pymupdf>=1.24
+python-docx>=1.1
+python-pptx>=0.6.23
+pandas>=2.0
+openpyxl>=3.1
+genanki>=0.13

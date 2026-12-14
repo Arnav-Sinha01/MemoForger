@@ -1,0 +1,1234 @@
+{
+  "model": "qwen2.5:3b",
+  "run_at_utc": "20261214_143347",
+  "config": {
+    "model": "qwen2.5:3b",
+    "max_cards": 5,
+    "summary_sentences": 3,
+    "temperature": 0.2,
+    "limit": null
+  },
+  "aggregate": {
+    "passages": 20,
+    "success_rate": 1.0,
+    "json_first_try_rate": 1.0,
+    "fallback_rate": 0.0,
+    "mean_attempts": 1.0,
+    "cards_total": 87,
+    "cards_per_passage": 4.35,
+    "grounded_card_rate": 0.8620689655172413,
+    "duplicate_card_rate": 0.0,
+    "summary_support_mean": 0.6347449999999999,
+    "latency_p50_s": 8.504999999999999,
+    "latency_p95_s": 10.021
+  },
+  "rows": [
+    {
+      "id": "cs-tcp",
+      "subject": "Computer networks",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the first step in establishing a TCP connection?",
+          "answer": "The client sends a SYN (synchronize) packet to initiate the three-way handshake.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "handshake"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does TCP ensure that data is delivered in order and without gaps?",
+          "answer": "TCP numbers every byte with a sequence number, allowing the receiver to reorder segments and detect missing packets.",
+          "difficulty": "medium",
+          "tags": [
+            "tcp",
+            "sequence numbering"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What mechanism does TCP use for detecting lost segments?",
+          "answer": "TCP uses three duplicate ACKs or a timeout after a retransmission window to determine if a segment is lost and needs to be resent.",
+          "difficulty": "medium",
+          "tags": [
+            "tcp",
+            "retransmission"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does TCP do when it detects congestion during data transmission?",
+          "answer": "TCP reduces its congestion window size, which limits the amount of data that can be in transit at any given time to prevent network congestion.",
+          "difficulty": "medium",
+          "tags": [
+            "tcp",
+            "congestion control"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is a key difference between TCP and UDP?",
+          "answer": "UDP does not perform a handshake, so it lacks the reliability features of TCP but can be faster for real-time applications.",
+          "difficulty": "easy",
+          "tags": [
+            "tcp",
+            "udp"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "TCP uses sequence numbers to ensure data is delivered in order and without gaps. It employs mechanisms like retransmission and congestion control to handle lost packets and prevent network congestion, respectively. In contrast, UDP does not perform a handshake or provide reliability features, making it suitable for real-time applications where packet loss can be tolerated.",
+      "summary_support": 0.5526,
+      "latency_s": 8.515
+    },
+    {
+      "id": "cs-hash",
+      "subject": "Data structures",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does a hash table store?",
+          "answer": "Hash tables store key-value pairs in an array of buckets.",
+          "difficulty": "easy",
+          "tags": [
+            "data-structures",
+            "hash-tables"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How are lookups, inserts and deletes performed in a hash table?",
+          "answer": "Lookups, inserts, and deletes take constant time on average in a hash table.",
+          "difficulty": "medium",
+          "tags": [
+            "data-structures",
+            "hash-tables"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the term for two different keys mapping to the same index?",
+          "answer": "This is called a collision in a hash table.",
+          "difficulty": "easy",
+          "tags": [
+            "data-structures",
+            "hash-tables"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "Hash tables use a hash function to map keys to array indices, which can result in collisions where multiple keys share the same index. To handle these collisions, separate chaining uses linked lists within each bucket, while open addressing methods like linear probing search for an empty slot elsewhere. The load factor is crucial; when it exceeds 0.75, the table size is doubled to maintain efficiency.",
+      "summary_support": 0.6,
+      "latency_s": 6.276
+    },
+    {
+      "id": "cs-os-deadlock",
+      "subject": "Operating systems",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What are the four conditions that must hold at the same time for deadlock to occur?",
+          "answer": "Mutual exclusion, hold and wait, no preemption, circular wait",
+          "difficulty": "medium",
+          "tags": [
+            "deadlock",
+            "conditions"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which algorithm avoids deadlock by ensuring the system stays in a safe state before granting requests?",
+          "answer": "The banker's algorithm",
+          "difficulty": "medium",
+          "tags": [
+            "deadlock",
+            "bankers algorithm"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the purpose of detection-based systems in managing deadlocks?",
+          "answer": "To detect cycles in a wait-for graph and recover by terminating or rolling back a process",
+          "difficulty": "medium",
+          "tags": [
+            "deadlock",
+            "detection-based"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "Deadlocks occur when multiple processes are waiting for resources held by other processes, each preventing the release of their own resources. The four conditions necessary for deadlock to happen are mutual exclusion, hold and wait, no preemption, and circular wait. To prevent deadlocks, one can ensure that locks are ordered and always acquired in a specific sequence.",
+      "summary_support": 0.6667,
+      "latency_s": 7.095
+    },
+    {
+      "id": "cs-sql-index",
+      "subject": "Databases",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does a database index do?",
+          "answer": "A database index speeds up lookups on one or more columns in a table.",
+          "difficulty": "easy",
+          "tags": [
+            "database",
+            "index"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which type of indexes are commonly used by most relational databases?",
+          "answer": "B-tree indexes are commonly used by most relational databases.",
+          "difficulty": "medium",
+          "tags": [
+            "database",
+            "index"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the main advantage of using an index in a database query?",
+          "answer": "The main advantage of using an index in a database query is that it can significantly speed up lookups and searches.",
+          "difficulty": "medium",
+          "tags": [
+            "database",
+            "index"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What are the limitations or costs associated with indexes?",
+          "answer": "Indexes take disk space, require additional maintenance (like updates after insert, update, delete operations), and can slow down inserts, updates, and deletes.",
+          "difficulty": "medium",
+          "tags": [
+            "database",
+            "index"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the purpose of a composite index?",
+          "answer": "A composite index on columns (a, b) can serve queries that filter on column 'a' alone or on both 'a' and 'b', but not usually on 'b' alone.",
+          "difficulty": "hard",
+          "tags": [
+            "database",
+            "index"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Database indexes are used to speed up data retrieval by creating a separate structure for frequently queried columns. B-tree indexes, commonly used in relational databases, ensure that lookups and searches can be performed efficiently with minimal disk access. However, using indexes also comes at the cost of increased storage space requirements and additional overhead during insertions, updates, and deletions.",
+      "summary_support": 0.439,
+      "latency_s": 8.79
+    },
+    {
+      "id": "cs-big-o",
+      "subject": "Algorithms",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the time complexity of binary search?",
+          "answer": "O(log n)",
+          "difficulty": "easy",
+          "tags": [
+            "big-o",
+            "binary search"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does O(n log n) represent for merge sort?",
+          "answer": "The time complexity in all cases, not just best or average.",
+          "difficulty": "medium",
+          "tags": [
+            "merge sort",
+            "time complexity"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is quicksort's average case time complexity described?",
+          "answer": "O(n log n)",
+          "difficulty": "easy",
+          "tags": [
+            "quick sort",
+            "average case time complexity"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "Big-O notation helps in understanding the efficiency of algorithms by describing their performance based on input size. Binary search operates with O(log n) time complexity, while merge sort and quicksort have average case complexities of O(n log n). The choice of pivot for quicksort can affect its worst-case scenario to O(n^2), highlighting the importance of good algorithm design practices.",
+      "summary_support": 0.4359,
+      "latency_s": 5.885
+    },
+    {
+      "id": "ml-overfit",
+      "subject": "Machine learning",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does overfitting occur when?",
+          "answer": "When a model learns noise and quirks of the training data instead of the underlying pattern.",
+          "difficulty": "easy",
+          "tags": [
+            "machine-learning",
+            "overfitting"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is underfitting identified?",
+          "answer": "Underfitting is identified by both training and validation error staying high, indicating the model is too simple to capture the pattern.",
+          "difficulty": "medium",
+          "tags": [
+            "machine-learning",
+            "underfitting"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What are common remedies for overfitting?",
+          "answer": "Common remedies include collecting more data, simplifying the model, adding regularisation such as an L2 penalty on weights, using dropout in neural networks, and stopping training early when validation loss stops improving.",
+          "difficulty": "medium",
+          "tags": [
+            "machine-learning",
+            "overfitting"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is cross-validation?",
+          "answer": "Cross-validation involves rotating which fold of the data is held out to give a more reliable estimate of generalisation than a single split.",
+          "difficulty": "medium",
+          "tags": [
+            "machine-learning",
+            "cross-validation"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 4,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "Overfitting occurs when a model learns noise and quirks from training data instead of capturing underlying patterns, leading to high error rates on new data. Underfitting happens when the model is too simple to capture these patterns, resulting in both training and validation errors being high. Common solutions for overfitting include collecting more data, simplifying models, using regularisation techniques like L2 penalties, employing dropout in neural networks, and stopping early if validation loss stops improving.",
+      "summary_support": 0.8113,
+      "latency_s": 8.394
+    },
+    {
+      "id": "ml-precision",
+      "subject": "Machine learning",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does precision measure in a classifier?",
+          "answer": "Precision is the ratio of true positives to the total number of positive predictions (true positives + false positives).",
+          "difficulty": "easy",
+          "tags": [
+            "classification",
+            "precision"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is recall defined for a classifier?",
+          "answer": "Recall measures how many actual positives are correctly identified by the model, calculated as true positives divided by (true positives + false negatives).",
+          "difficulty": "medium",
+          "tags": [
+            "classification",
+            "recall"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is F1 score and why is it important?",
+          "answer": "F1 score is a measure that combines precision and recall into a single metric. It's high when both precision and recall are high, making it useful for balanced datasets.",
+          "difficulty": "medium",
+          "tags": [
+            "classification",
+            "f1 score"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does a spam filter with low recall indicate?",
+          "answer": "A spam filter that has low recall means it misses many actual spam emails, even though it correctly flags very few emails as spam.",
+          "difficulty": "medium",
+          "tags": [
+            "classification",
+            "spam filter"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Why is accuracy misleading when classes are imbalanced?",
+          "answer": "Accuracy can be misleading because a model that always predicts the majority class will achieve high accuracy even if it has zero recall for the minority class.",
+          "difficulty": "hard",
+          "tags": [
+            "classification",
+            "accuracy"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "Precision and recall are crucial metrics in evaluating classifier performance, with precision focusing on correct positive predictions and recall on identifying actual positives. The F1 score is a harmonic mean of these two measures, useful for balanced datasets. When dealing with imbalanced classes, accuracy can be misleading as it does not account for the imbalance between true positives and false negatives or positives.",
+      "summary_support": 0.5946,
+      "latency_s": 9.369
+    },
+    {
+      "id": "ml-transformer",
+      "subject": "Deep learning",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the primary purpose of adding positional encodings in transformer models?",
+          "answer": "To provide information about the position of tokens within a sequence so that attention can be aware of order without relying on recurrence.",
+          "difficulty": "medium",
+          "tags": [
+            "transformer",
+            "self-attention"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does multi-head attention do in transformer models?",
+          "answer": "It runs several parallel attention operations to allow different parts of the model to focus on different relationships within the sequence.",
+          "difficulty": "medium",
+          "tags": [
+            "transformer",
+            "self-attention"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does self-attention affect the computational complexity of transformer models?",
+          "answer": "Self-attention has a quadratic cost with respect to the length of the input sequence, which limits the maximum context window size.",
+          "difficulty": "medium",
+          "tags": [
+            "transformer",
+            "self-attention"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the role of feed-forward networks in transformer models?",
+          "answer": "They act as a non-linear function to transform the information before passing it through the next layer, helping to capture more complex patterns.",
+          "difficulty": "medium",
+          "tags": [
+            "transformer"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the purpose of residual connections in transformer models?",
+          "answer": "To allow gradients to flow back through these layers and mitigate the vanishing gradient problem that can occur with deep networks, enabling deeper architectures.",
+          "difficulty": "medium",
+          "tags": [
+            "transformer"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 2,
+      "duplicates": 0,
+      "summary": "Transformer models use positional encodings to provide information about token positions within a sequence for self-attention mechanisms. Multi-head attention allows different parts of the model to focus on various relationships in the input sequence. Self-attention has quadratic computational complexity, limiting the maximum context window size.",
+      "summary_support": 0.5676,
+      "latency_s": 9.278
+    },
+    {
+      "id": "ml-rag",
+      "subject": "Applied AI",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does RAG do?",
+          "answer": "Retrieval-augmented generation (RAG) gives a language model access to external documents at answer time by splitting the documents into chunks and indexing them, then finding the most relevant chunks for a question.",
+          "difficulty": "easy",
+          "tags": [
+            "rag",
+            "language models"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How are documents indexed in RAG?",
+          "answer": "Documents are split into chunks and can be indexed with either a keyword index such as BM25 or with vector embeddings in a vector database.",
+          "difficulty": "medium",
+          "tags": [
+            "rag",
+            "document indexing"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What happens when a question arrives for RAG?",
+          "answer": "The retriever finds the most relevant chunks and places them in the prompt, instructing the model to answer from that context.",
+          "difficulty": "medium",
+          "tags": [
+            "rag",
+            "model answering"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is a key factor for RAG's quality?",
+          "answer": "The quality of RAG depends heavily on chunking and retrieval: if the right passage is not retrieved, the model cannot use it.",
+          "difficulty": "hard",
+          "tags": [
+            "rag",
+            "retrieval"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does hybrid search combine in RAG?",
+          "answer": "Hybrid search combines keyword and vector scores for finding relevant chunks, for example with reciprocal rank fusion.",
+          "difficulty": "medium",
+          "tags": [
+            "rag",
+            "hybrid search"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Retrieval-augmented generation (RAG) enhances language models by integrating external document retrieval capabilities. This is achieved through splitting documents into manageable chunks and indexing them, either with keyword-based methods or vector embeddings in databases. When a question arrives, RAG uses the retriever to find relevant chunks and integrates these into the model's prompt for answering.",
+      "summary_support": 0.6486,
+      "latency_s": 10.021
+    },
+    {
+      "id": "bio-cell",
+      "subject": "Biology",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is the first step in aerobic respiration?",
+          "answer": "Glycolysis occurs in the cytoplasm and breaks down glucose to pyruvate.",
+          "difficulty": "easy",
+          "tags": [
+            "aerobic respiration",
+            "cellular processes"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Where does the Krebs cycle take place?",
+          "answer": "The matrix of the mitochondrion.",
+          "difficulty": "medium",
+          "tags": [
+            "mitochondria",
+            "krebs cycle"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the role of oxygen in cellular respiration?",
+          "answer": "Oxygen acts as the final electron acceptor, combining with protons to form water.",
+          "difficulty": "medium",
+          "tags": [
+            "cellular respiration",
+            "oxygen role"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is endosymbiotic theory?",
+          "answer": "Mitochondria have their own circular DNA and are believed to be derived from ancient aerobic bacteria that were engulfed by a eukaryotic cell.",
+          "difficulty": "medium",
+          "tags": [
+            "endosymbiotic theory",
+            "mitochondria"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is fermentation?",
+          "answer": "Fermentation is an anaerobic process used by cells to regenerate NAD+ and produce ATP without oxygen, though it yields less ATP than aerobic respiration.",
+          "difficulty": "hard",
+          "tags": [
+            "fermentation",
+            "cellular respiration"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "Mitochondria are crucial for aerobic respiration in eukaryotic cells, where glucose is broken down through glycolysis and then processed by the Krebs cycle within their matrix. Oxygen serves as the final electron acceptor during the electron transport chain on the inner mitochondrial membrane, leading to water formation. The endosymbiotic theory suggests that mitochondria evolved from ancient aerobic bacteria engulfed by a eukaryotic cell.",
+      "summary_support": 0.6829,
+      "latency_s": 9.471
+    },
+    {
+      "id": "bio-dna",
+      "subject": "Biology",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What type of replication is semi-conservative?",
+          "answer": "Semi-conservative DNA replication.",
+          "difficulty": "easy",
+          "tags": [
+            "dna replication",
+            "semi-conservative"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What enzyme unwinds the double helix during replication?",
+          "answer": "Helicase.",
+          "difficulty": "medium",
+          "tags": [
+            "replication",
+            "enzymes"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does primase do first in DNA synthesis?",
+          "answer": "Lays down a short RNA primer for DNA polymerase to add nucleotides.",
+          "difficulty": "easy",
+          "tags": [
+            "dna synthesis",
+            "primase"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which strand is synthesized continuously during replication?",
+          "answer": "Leading strand.",
+          "difficulty": "medium",
+          "tags": [
+            "replication",
+            "strands"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What are Okazaki fragments and what do they represent in DNA synthesis?",
+          "answer": "Short segments of DNA synthesized discontinuously on the lagging strand, representing individual Okazaki fragments.",
+          "difficulty": "medium",
+          "tags": [
+            "replication",
+            "okazaki fragments"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "DNA replication is semi-conservative, meaning each new double helix contains one original and one newly built strand. Helicase unwinds the DNA at the replication fork, while single-strand binding proteins keep the strands apart. Primase lays down a short RNA primer for DNA polymerase to add nucleotides.",
+      "summary_support": 0.9737,
+      "latency_s": 8.875
+    },
+    {
+      "id": "phy-newton",
+      "subject": "Physics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does Newton's first law state?",
+          "answer": "An object stays at rest or moves at constant velocity unless a net external force acts on it.",
+          "difficulty": "easy",
+          "tags": [
+            "newton",
+            "first law"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is the second law of motion expressed mathematically?",
+          "answer": "Force equals mass times acceleration (F=ma).",
+          "difficulty": "medium",
+          "tags": [
+            "second law",
+            "forces"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does Newton's third law state about forces?",
+          "answer": "When one body pushes on another, the second pushes back with an equal and opposite force.",
+          "difficulty": "easy",
+          "tags": [
+            "newton",
+            "third law"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "This text covers three fundamental laws of motion proposed by Sir Isaac Newton. The first law introduces the concept of inertia - how objects resist changes to their state of motion. The second law connects forces, mass and acceleration through a simple equation.",
+      "summary_support": 0.4483,
+      "latency_s": 6.46
+    },
+    {
+      "id": "phy-circuits",
+      "subject": "Physics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does Ohm's Law state?",
+          "answer": "Ohm's Law states that the current through a conductor is proportional to the voltage across it.",
+          "difficulty": "easy",
+          "tags": [
+            "electricity",
+            "physics"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "In series circuits, how do currents behave?",
+          "answer": "In series circuits, the same current flows through every component.",
+          "difficulty": "medium",
+          "tags": [
+            "electricity",
+            "circuits"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is Kirchhoff's Voltage Law (KVL)?",
+          "answer": "Kirchhoff's Voltage Law states that voltages around any closed loop sum to zero.",
+          "difficulty": "hard",
+          "tags": [
+            "electricity",
+            "laws"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "Ohm's law describes the relationship between voltage, current, and resistance in a circuit. Series circuits maintain consistent current through all components, while Kirchhoff's Voltage Law ensures that voltages around any closed loop add up to zero. These principles are fundamental to understanding electrical systems.",
+      "summary_support": 0.625,
+      "latency_s": 6.034
+    },
+    {
+      "id": "chem-bonds",
+      "subject": "Chemistry",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What type of bond forms when atoms share electrons?",
+          "answer": "Covalent bond",
+          "difficulty": "easy",
+          "tags": [
+            "chemistry",
+            "bonding"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do metallic bonds differ from covalent and ionic bonds?",
+          "answer": "Metallic bonding involves positive ions in a sea of delocalized electrons, allowing metals to conduct electricity.",
+          "difficulty": "medium",
+          "tags": [
+            "chemistry",
+            "bonding"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the result of unequal electron sharing in covalent bonds?",
+          "answer": "The bond becomes polar.",
+          "difficulty": "easy",
+          "tags": [
+            "chemistry",
+            "bonding"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 3,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "Hydrogen bonding, a type of weak intermolecular force, contributes to water's high boiling point. Metallic bonding is characterized by positive ions surrounded by delocalized electrons, explaining why metals conduct electricity. Covalent bonds can be polar when electron sharing between atoms is unequal.",
+      "summary_support": 0.6667,
+      "latency_s": 5.914
+    },
+    {
+      "id": "econ-supply",
+      "subject": "Economics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does the law of demand state?",
+          "answer": "The law of demand states that other things being equal, buyers purchase less as the price rises.",
+          "difficulty": "easy",
+          "tags": [
+            "economics",
+            "demand"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How do supply and demand curves relate to equilibrium in a market?",
+          "answer": "In a competitive market, the equilibrium price is where the quantity demanded equals the quantity supplied.",
+          "difficulty": "medium",
+          "tags": [
+            "equilibrium price",
+            "supply and demand"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What happens when there's a shift in demand due to changes like income or tastes?",
+          "answer": "A shift in demand moves the whole curve, changing both equilibrium price and quantity.",
+          "difficulty": "medium",
+          "tags": [
+            "demand shift",
+            "equilibrium"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is the effect of a price ceiling set below equilibrium (e.g., rent control)?",
+          "answer": "A price ceiling set below equilibrium creates a shortage in the market.",
+          "difficulty": "medium",
+          "tags": [
+            "price ceiling",
+            "shortage"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is price elasticity, and how does it measure responsiveness?",
+          "answer": "Price elasticity measures how strongly quantity demanded responds to changes in price. It's a key concept for understanding market dynamics.",
+          "difficulty": "medium",
+          "tags": [
+            "price elasticity",
+            "market dynamics"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Understanding the law of demand, supply curves, and their equilibrium is fundamental to grasping market dynamics. Price elasticity measures how responsive quantity demanded or supplied is to price changes, providing insights into market behavior under different conditions.",
+      "summary_support": 0.6,
+      "latency_s": 8.495
+    },
+    {
+      "id": "econ-inflation",
+      "subject": "Economics",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is inflation?",
+          "answer": "Inflation is a sustained rise in the general price level which reduces the purchasing power of money.",
+          "difficulty": "easy",
+          "tags": [
+            "economics",
+            "money"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How is inflation commonly measured?",
+          "answer": "It is commonly measured with a consumer price index that tracks the cost of a fixed basket of goods over time.",
+          "difficulty": "medium",
+          "tags": [
+            "inflation",
+            "measurement"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What are the two main types of inflation?",
+          "answer": "Demand-pull inflation occurs when total demand grows faster than the economy can produce, while cost-push inflation comes from rising input costs such as energy or wages.",
+          "difficulty": "medium",
+          "tags": [
+            "inflation",
+            "types"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What do central banks typically do to fight high inflation?",
+          "answer": "Central banks usually fight high inflation by raising interest rates, which makes borrowing more expensive and slows spending.",
+          "difficulty": "easy",
+          "tags": [
+            "economics",
+            "monetary policy"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is deflation, and why can it be harmful?",
+          "answer": "Deflation is a falling price level. It can be harmful because people delay purchases and the real burden of debt grows.",
+          "difficulty": "medium",
+          "tags": [
+            "economics",
+            "deflation"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "Inflation, measured by consumer price indices tracking fixed baskets of goods, reduces purchasing power. Central banks combat high inflation through interest rate hikes to curb demand and slow spending. Deflation involves falling prices, which can delay purchases and increase the real burden of debt.",
+      "summary_support": 0.7714,
+      "latency_s": 8.794
+    },
+    {
+      "id": "hist-industrial",
+      "subject": "History",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "Who patented the improved steam engine?",
+          "answer": "James Watt",
+          "difficulty": "easy",
+          "tags": [
+            "industrial revolution",
+            "inventions"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What was a consequence of mechanised spinning and weaving in textiles?",
+          "answer": "Textile production moved from homes to factories",
+          "difficulty": "medium",
+          "tags": [
+            "industrial revolution",
+            "manufacturing"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "When did the Industrial Revolution begin?",
+          "answer": "Late eighteenth century",
+          "difficulty": "easy",
+          "tags": [
+            "industrial revolution",
+            "history"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What were some advantages that Britain had for industrialisation?",
+          "answer": "Large coal and iron deposits, capital from trade, a growing population, and a network of canals",
+          "difficulty": "medium",
+          "tags": [
+            "industrial revolution",
+            "resources"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What happened to cities as a result of the Industrial Revolution?",
+          "answer": "Cities grew rapidly as workers left farms for factory jobs",
+          "difficulty": "easy",
+          "tags": [
+            "industrial revolution",
+            "urbanisation"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "The Industrial Revolution saw significant changes in manufacturing, with James Watt's steam engine being crucial. Britain had advantages like coal and iron deposits that fueled its industrial growth. As a result of mechanization, cities expanded as people moved from rural areas to urban factory jobs, often living in crowded conditions.",
+      "summary_support": 0.5556,
+      "latency_s": 7.697
+    },
+    {
+      "id": "geo-monsoon",
+      "subject": "Geography",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What causes the Indian summer monsoon?",
+          "answer": "The Indian summer monsoon is caused by seasonal winds that bring most of India's annual rainfall between June and September.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "india"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "How does the Indian summer monsoon affect agriculture in India?",
+          "answer": "The timing and strength of the monsoon strongly affect agriculture, water supply and the wider economy in India.",
+          "difficulty": "medium",
+          "tags": [
+            "monsoon",
+            "agriculture"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What happens to the air as it rises over the Western Ghats and Himalayas?",
+          "answer": "As this air rises over the Western Ghats and the Himalayas, it cools and releases heavy rain.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "weather"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What areas in India stay drier during the monsoon season?",
+          "answer": "Areas in the rain shadow, such as parts of the Deccan plateau, stay drier during the monsoon season.",
+          "difficulty": "medium",
+          "tags": [
+            "monsoon",
+            "india"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "When does the retreating monsoon bring rain to Tamil Nadu?",
+          "answer": "The retreating monsoon in October and November brings rain to the south-east coast, including Tamil Nadu.",
+          "difficulty": "easy",
+          "tags": [
+            "monsoon",
+            "india"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 5,
+      "duplicates": 0,
+      "summary": "The Indian summer monsoon is a seasonal reversal of winds that bring most of India's annual rainfall between June and September. It causes heavy rains over parts of the country due to rising air over mountains, while other regions remain dry in the rain shadow areas like the Deccan plateau. The retreating monsoon in October and November brings rain to Tamil Nadu, affecting agriculture, water supply, and the economy significantly.",
+      "summary_support": 0.7556,
+      "latency_s": 9.125
+    },
+    {
+      "id": "cs-git",
+      "subject": "Software engineering",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What is Git and what does it do?",
+          "answer": "Git is a distributed version control system that allows users to manage the history of their projects by recording snapshots of tracked files, authorship information, and parent commit references.",
+          "difficulty": "easy",
+          "tags": [
+            "version control",
+            "git"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does a commit in Git contain?",
+          "answer": "A commit in Git contains a snapshot of the project's files at that point in time, along with an author, message, and pointer to its parent commits.",
+          "difficulty": "medium",
+          "tags": [
+            "git",
+            "commit"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What are branches in Git and how do they work?",
+          "answer": "Branches in Git are lightweight pointers that can be moved around freely. They allow users to experiment with changes without affecting the main branch history, making it easy to create and switch between different lines of development.",
+          "difficulty": "medium",
+          "tags": [
+            "git",
+            "branch"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is a merge in Git and how does it handle conflicts?",
+          "answer": "A merge combines the histories of two branches. If both branches have changed the same files, Git will report a conflict that needs to be resolved by a user.",
+          "difficulty": "medium",
+          "tags": [
+            "git",
+            "merge"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is rebase in Git and when should it not be used?",
+          "answer": "Rebase is a way to replay commits on top of another branch, creating a linear history. However, since it changes the commit identifiers, rebasing should not be done on branches that others have already pulled.",
+          "difficulty": "hard",
+          "tags": [
+            "git",
+            "rebase"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 4,
+      "duplicates": 0,
+      "summary": "Git is a powerful version control system used for managing project histories by recording snapshots of files and their changes. Branches in Git are lightweight pointers to commits, allowing developers to work on separate lines of development without affecting the main branch history. Merging two branches combines their histories but may result in conflicts where manual resolution is required.",
+      "summary_support": 0.5897,
+      "latency_s": 10.34
+    },
+    {
+      "id": "cs-http",
+      "subject": "Web development",
+      "succeeded": true,
+      "error": null,
+      "attempts": 1,
+      "used_fallback": false,
+      "json_first_try": true,
+      "cards": [
+        {
+          "question": "What does GET do?",
+          "answer": "GET retrieves a resource from the server.",
+          "difficulty": "easy",
+          "tags": [
+            "http",
+            "methods"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which HTTP status code indicates that the requested resource was not found on the server?",
+          "answer": "404 Not Found",
+          "difficulty": "medium",
+          "tags": [
+            "status codes",
+            "http errors"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What is a common issue with stateless protocols like HTTP when dealing with user sessions?",
+          "answer": "Sessions need to be maintained using cookies or tokens.",
+          "difficulty": "medium",
+          "tags": [
+            "statelessness",
+            "sessions"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "Which method in HTTP is used for creating a new resource?",
+          "answer": "POST",
+          "difficulty": "easy",
+          "tags": [
+            "http methods"
+          ],
+          "source_chunk_index": 0
+        },
+        {
+          "question": "What does the 200 OK status code indicate?",
+          "answer": "The request was successful.",
+          "difficulty": "easy",
+          "tags": [
+            "status codes",
+            "success"
+          ],
+          "source_chunk_index": 0
+        }
+      ],
+      "n_cards": 5,
+      "n_grounded": 3,
+      "duplicates": 0,
+      "summary": "GET is used for retrieving resources from a server. HTTP methods like POST, PUT, and DELETE are used to create, replace, or modify resources respectively. Status codes in the 2xx range indicate success, while 404 Not Found indicates that the requested resource could not be found on the server.",
+      "summary_support": 0.7097,
+      "latency_s": 7.774
+    }
+  ]
+}

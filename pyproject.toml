@@ -1,0 +1,33 @@
+[project]
+name = "memoforge"
+version = "1.1.0"
+description = "Local-LLM study-pack generator: documents in, flashcards and summaries out (desktop app + REST API)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Arnav Sinha" }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["venv", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PIE", "RUF100"]
+ignore = [
+    "E501",   # long UI strings and regexes in the desktop app; the formatter keeps new code within 120
+    "B008",   # FastAPI's File()/Form() defaults are the documented pattern
+    "UP037",  # quoted annotations are kept for the Tk modules' forward references
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "venv/*", "app_frame.py", "verification_hub.py", "main.py", "evals/*", "scripts/*"]
