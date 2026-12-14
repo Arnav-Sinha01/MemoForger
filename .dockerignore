@@ -2,5 +2,6 @@
 !api.py
 !exporters.py
 !ingestion_engine.py
+!rag.py
 !vlm_pipeline.py
 !requirements-api.txt

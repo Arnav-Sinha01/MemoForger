@@ -13,7 +13,7 @@ RUN useradd --create-home --uid 10001 memoforge
 COPY requirements-api.txt .
 RUN pip install -r requirements-api.txt
 
-COPY api.py exporters.py ingestion_engine.py vlm_pipeline.py ./
+COPY api.py exporters.py ingestion_engine.py rag.py vlm_pipeline.py ./
 
 USER memoforge
 EXPOSE 8000
